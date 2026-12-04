@@ -1,6 +1,6 @@
 # Synesis kullanım kılavuzu
 
-Taslak, 4 Aralık 2026, Synesis `0.13.2`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+Taslak, 4 Aralık 2026, Synesis `0.13.3`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
@@ -20,7 +20,7 @@ Synesis, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. Bi
 ## İndirme ve kurulum
 
 1. <https://github.com/FHO41/synesis-surum/releases> sayfasında en yeni sürümü aç ve `Synesis-‹sürüm›.dmg`'yi indir.
-2. DMG'yi aç ve Synesis'i yanındaki Uygulamalar klasörüne sürükle.
+2. DMG'yi aç ve Synesis'i yanındaki Uygulamalar klasörüne sürükle. Mac'te yönetici olmayan (Standart) bir hesaptaysan bunun yerine kendi Uygulamalar klasörünü kullan: Terminal'de `mkdir -p ~/Applications`, sonra Synesis'i Finder'da ev klasöründeki Applications'a sürükle. Ortak Uygulamalar klasörüne kopyalamak yönetici parolası ister ve oradaki Synesis kendini güncelleyemez.
 3. Synesis'i aç. Uygulama Apple tarafından onaylıdır; macOS "internetten indirildi" diye bir kez sorar, Aç de.
 
 ## İlk açılış
@@ -43,9 +43,9 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 
 **Projeler** › **Proje ekle** altı adımlık bir sihirbaz açar:
 
-1. **Depo:** bilgisayarındaki bir Git deposunun klasörü (**Gözat** ile seçebilirsin). Klasör en az bir commit'i olan bir Git deposu olmalı.
+1. **Depo:** bilgisayarındaki bir Git deposunun klasörü. Yolu yaz ya da **Gözat** ile seç, sonra **Depoyu ekle**. Klasör en az bir commit'i olan bir Git deposu olmalı. Yeni bir depo açıyorsan Terminal'de: `git init`, bir dosya ekle, `git add .`, `git commit -m ilk`. Git "Please tell me who you are" derse yazdığı iki `git config` komutunu çalıştır ve commit'i yinele.
 2. **Kurul:** planı kaç şef yazsın. Solo tek şef; Pair (önerilen) iki şef, planları ayrı yazıp birbirini eleştirir; Triad üç şef.
-3. **Ekip:** kodu yazan model (yazar) ve farkı bağımsız inceleyen model (denetçi). Varsayılanlar hazır gelir.
+3. **Ekip:** kodu yazan model (yazar) ve farkı bağımsız inceleyen model (denetçi). Varsayılanlar hazır gelir. Yalnız Claude bağlıysa kurul ve ekip yalnız Claude modellerinden kurulur; OpenAI'ı sonradan bağlarsan GPT'yi Şef Kurulu ve Ekip ekranlarından eklersin.
 4. **Otonomi ve politika:** "Plan onayı, sonra otomatik" (planı sen onaylarsın, sonra Synesis yazar ve sınar), "Kritik kararlarda sor" ya da "Her fazda onay". Burada korumalı yolları da yazarsın (örneğin `migrations/**`): bu yollara dokunacak bir görev yazmadan önce senden onay ister.
 5. **Kontroller:** projenin test, tip denetimi ve lint komutları.
 6. **Özet:** **Kaydet ve projeye git**.

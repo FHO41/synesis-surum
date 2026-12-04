@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `0.13.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `0.13.3` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 Taslak, 4 Aralık 2026. Kullanım belgesi ve geri dönüş yolu belgesiyle birlikte gözden geçirilecek.
 
@@ -31,6 +31,8 @@ Taslak, 4 Aralık 2026. Kullanım belgesi ve geri dönüş yolu belgesiyle birli
 **Birleştirmede çakışma çözülmez.** Hedef dal çalışmanın başlangıcından sonra aynı satırlarda değiştiyse birleştirme "çakışma" diye durur ve dosyaları sayar. Çakışmayı depoda kendin çözersin. (F8a §2, H-32.3)
 
 **Yazara anında "dur" denemez.** Canlı görünümde gönderdiğin not yazara bir sonraki adımında ulaşır. O anki komutu durdurmak için çalışmayı iptal etmen gerekir. Gönderilen not sonradan değiştirilemez. (F7.5 §2 ve 8.1.9)
+
+**Bir çalışma başladığı ekiple kalır.** Kurulu ya da ekibi çalışma başladıktan sonra değiştirirsen o çalışma eski ekiple sürer. Bir koltuğun bağlantısı koptuysa (örneğin OpenAI oturumu kapandıysa) planı Reddet ya da çalışmayı iptal et, ekibi düzelt, yeni bir çalışma başlat. (Makine provası, 4 Aralık 2026; B-19, `0.13.3`)
 
 **Kurulun ve denetçilerin canlı akışı yok.** Onların çıktısı iş bitince görünür; canlı akış yalnız yazarda. (F7.5 §2, sapma 2)
 
@@ -71,6 +73,8 @@ Taslak, 4 Aralık 2026. Kullanım belgesi ve geri dönüş yolu belgesiyle birli
 ## Veri
 
 **Veri silme ve saklama süresi yok.** Kayıtlar, çalışma klasörleri ve olaylar birikir; Synesis kendiliğinden temizlemez. Ne kadar yer tuttuğunu Ayarlar › Dışa aktar'ın tahmininde görürsün. (F11a §2, S2; F12b §2)
+
+**Proje kaldırılamaz.** Eklediğin bir proje, çalışmaları ve kayıtlarıyla birlikte listede kalır; Synesis'te proje silme yok. Olay kaydı yalnız eklenir ve silinemez. (F11a §2, S2; H-111)
 
 **Dışa aktarılanı geri yükleyen bir düğme yok.** Zip'teki `synesis.db`, yedeklerle aynı biçimde. Onu `~/.synesis/yedek/`'e koyup Ayarlar › Yedekler'de "Bu yedeğe dön"le açabilirsin. (F12b §2)
 
