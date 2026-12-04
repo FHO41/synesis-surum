@@ -1,0 +1,89 @@
+# Synesis'in bilinen sınırları
+
+Synesis `0.13.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+
+Taslak, 4 Aralık 2026. Kullanım belgesi ve geri dönüş yolu belgesiyle birlikte gözden geçirilecek.
+
+## Platform ve kurulum
+
+**Yalnız macOS.** Windows ve Linux sürümü yok. Synesis'in kum havuzu, Anahtar Zinciri ve kurulum paketi macOS'a göre yazıldı. Başka bir sistemde Synesis'i şimdilik çalıştıramazsın. (F11b §2, H-74; F12a §2)
+
+**Mac App Store'da yok.** Synesis'i `FHO41/synesis-surum`'daki DMG ile `~/Applications`'a kurarsın. Synesis sağlayıcıların komut satırı araçlarını çalıştırıyor ve kendi klasörü dışında dosya yazıyor; App Store'un kum havuzu buna izin vermiyor. (F11b §2)
+
+**Her güncelleme bütün paketi indirir.** Bir güncelleme yaklaşık 57 MB. Fark güncellemesi yok. Synesis yeni sürümü yalnız gösterir, kendiliğinden kurmaz; kurulum her zaman senin düğmen. (F11b §2)
+
+**Önceki sürüme dönüş, güncellemeden önce alınan kopyayla olur.** Veritabanını geri çeviren bir göç yok. Yeni sürüm şemayı değiştirdiyse "Önceki sürüme dön" veritabanını kurulum öncesi kopyaya çevirir. O arada açılan çalışmalar o zaman gider; panel onları dönmeden önce sayar. Şema değişmediyse veri olduğu gibi kalır. (F11b §2 ve 4.5)
+
+## Modeller ve bağlantılar
+
+**Kod yazan rol yalnız Claude, DeepSeek ve Kimi Code bağlantılarında.** OpenAI'ın Codex'i (GPT) ve Gemini kurulda, denetçide ve güvenlik denetiminde çalışır, ama yazar olamaz. Codex yazma kipini reddediyor; Gemini'nin kendi kum havuzu ve kanca yolu henüz denenmedi. Ekipte yazarı bu üç sağlayıcıdan seç. Ölçüm, yazamayan bir modeli boş denemelerle ölçmez, "yazar desteklemiyor" diye atlar. (F3 §2 ve 8.4; B-16, `0.13.0`)
+
+**Bir sağlayıcıda, her bağlantı türü için tek hesap.** Örneğin iki ayrı Claude aboneliğini aynı anda bağlayamazsın. İki hesap yan yana duramaz. (F4 §2)
+
+**Abonelikle yapılan çağrıların doları gösterilmez.** Panel abonelik çağrılarını çağrı ve token sayısıyla gösterir. Ölçüm raporundaki dolar değerleri "API'de şu kadar tutardı" tahminidir, ödediğin para değil. (F11a §2, S-8)
+
+**Moonshot platform anahtarı ve Vertex AI yok.** Kimi yalnız Kimi Code üyelik anahtarıyla bağlanır; Gemini yalnız API anahtarıyla. (F3 8.2)
+
+## Çalışmalar
+
+**Synesis push etmez ve yayına almaz.** Bir çalışmanın sonu, senin onayınla yerel ana dala birleştirmedir. Uzak depoya gönderme ve yayın senin kendi sürecin. (F6 §2; F8a §2)
+
+**Birleştirmede çakışma çözülmez.** Hedef dal çalışmanın başlangıcından sonra aynı satırlarda değiştiyse birleştirme "çakışma" diye durur ve dosyaları sayar. Çakışmayı depoda kendin çözersin. (F8a §2, H-32.3)
+
+**Yazara anında "dur" denemez.** Canlı görünümde gönderdiğin not yazara bir sonraki adımında ulaşır. O anki komutu durdurmak için çalışmayı iptal etmen gerekir. Gönderilen not sonradan değiştirilemez. (F7.5 §2 ve 8.1.9)
+
+**Kurulun ve denetçilerin canlı akışı yok.** Onların çıktısı iş bitince görünür; canlı akış yalnız yazarda. (F7.5 §2, sapma 2)
+
+## Kontroller ve kapılar
+
+**Yerel kipte kontroller unix soketi açamaz (B-11).** Kontrollerin kum havuzu ağı kapatırken unix soketlerini de kapatır. `tsx` gibi soket açan araçlar bu yüzden düşer. Soketleri açmak kontrollere Docker'ın ve öteki yerel servislerin soketlerini de açardı; bu bir güvenlik kararı. Böyle bir proje için projeyi Docker kipinde çalıştır. (F12b 5.6)
+
+**Sayfa kapısı açık ve koyu temayı ikisini de çeker (B-13).** Sayfa açık temayı bilmiyorsa iki aynı görüntü çıkar. Zararsız; yalnız fazladan bir görüntü. (F12b 5.6)
+
+**Sayfa kapısı yalnız derleme çıktısını açar.** Sunucu isteyen sayfaların görüntüsünü çekmez; isteğe bağlı sahte API klasörüyle çalışır. Sunucu isteyen akışları projenin uçtan uca testleri sınar. (F8b §2)
+
+**Bağımlılık hazırlığı ve denetimi yalnız npm, pnpm ve Go kilit dosyalarında.** Python, yarn ve Rust kilit dosyaları henüz yok. Bu projelerde bağımlılıkları projenin kendi kontrol komutu kurmalı. (F8b §2)
+
+**Yetki denetimi için ayrı bir araç yok.** Yetki hatalarına güvenlik denetçisi model olarak bakar; kesin sonuç veren bir araç yok. (F8b §2, H-35.3)
+
+## Beceriler, araçlar ve kancalar
+
+**Beceri kaynağı yalnız herkese açık GitHub depoları.** Gizli depolar, GitLab gibi başka barındırıcılar ve resmî bir pazar yeri yok. (F9a §2, H-41.3)
+
+**MCP sunucularında sınırlar.** pip/uvx paketleri, tek parça ikili sunucular ve kaynaktan derlenen sunucular kurulmaz. OAuth isteyen uzak sunucular bağlanmaz. Yerel bir MCP sunucusu internete çıkamaz; internete çıkan araç uzak sunucu olarak gelmeli. (F9b1 §2, H-46.2 ve H-46.4)
+
+**Kancalar yalnız yazarda ve yalnız komut türünde.** `prompt`, `agent` ve `http` kancaları "desteklenmiyor" diye gösterilir. Çalışma ağacına yazmaya çalışan bir kanca (biçimlendirici gibi) reddedilir. Yalnız beş olay bağlanır: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`. (F9b2 §2, H-51.1–H-51.3)
+
+## Tasarım ve şablonlar
+
+**Design Studio'da tablet boyutu ve web dışı platform yok.** Yönler web sayfası olarak gösterilir. Şablonu GitHub'dan ya da klasörden içe aktarmak ve şablon düzenleyen bir ekran da yok. (F10b §2, H-62.2–H-62.4)
+
+## Ölçüm
+
+**İstatistiksel anlamlılık hesaplanmaz.** Ölçüm ve A/B ekranları ölçüm sayısını gösterir ve az ölçümde uyarır, güven aralığı hesaplamaz. Az vakalı bir sonucu eğilim olarak oku. (F10a §2; F12a §2)
+
+**Ölçüm modelleri geçme oranıyla ayıramadı.** 17 gerçek vakada (iki ölçüm, 3 ve 4 Aralık 2026) Claude Sonnet 5.5, Opus 5.5 ve Haiku 5.5 her vakayı ilk denemede geçti. Modeller yalnız denetçinin büyük bulgularında ayrıştı. Yönlendiricinin ağırlıkları bu yüzden başlangıç değerinde kaldı; bugünkü ağırlıklar bu 17 vakanın hepsinde en ucuzunu, Haiku'yu seçti. Daha zor vakalar geldikçe ölçüm yeniden koşturulabilir. (F12b 5.5, H-105 A; `docs/olcum/olcum-2026-12-04-hepsi.md`)
+
+**Şefler ve denetçi A/B ile ölçülmez.** Ölçüm yalnız yazar modellerini karşılaştırır; denetçi sabittir. (F10a §2, H-57.3; F12a §2, S-10)
+
+**Çeviri hattı yalnız JSON yerelleştirme dosyalarını tanır.** `.strings`, `.arb`, `.po` ve Android XML henüz yok. (F5 8.2; F12a §2, S-11)
+
+## Veri
+
+**Veri silme ve saklama süresi yok.** Kayıtlar, çalışma klasörleri ve olaylar birikir; Synesis kendiliğinden temizlemez. Ne kadar yer tuttuğunu Ayarlar › Dışa aktar'ın tahmininde görürsün. (F11a §2, S2; F12b §2)
+
+**Dışa aktarılanı geri yükleyen bir düğme yok.** Zip'teki `synesis.db`, yedeklerle aynı biçimde. Onu `~/.synesis/yedek/`'e koyup Ayarlar › Yedekler'de "Bu yedeğe dön"le açabilirsin. (F12b §2)
+
+**İlk dışa aktarmada ya da ilk hata raporunda macOS İndirilenler izni ister (B-17).** "Synesis, İndirilenler klasörünüzdeki dosyalara erişmek istiyor" sorusuna İzin Ver de. Reddedersen dışa aktarma "İndirilenler'e yazılamadı" diye kırmızı biter. İzni sonradan Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler'den açabilirsin. Soru cevaplanana kadar dışa aktarma "yazılıyor"da bekler; "Vazgeç" de ancak soru cevaplanınca sonuçlanır. Hata raporu da İndirilenler'e yazar (`synesis-hata-‹tarih›.zip`); izin ikisi için aynıdır. Synesis İndirilenler'e yalnız dışa aktarma ve hata raporu yazarken dokunur, açılırken hiç dokunmaz. (F12b 5.2; B-17, `0.13.1`)
+
+**Dışa aktarma tahmini üst sınırdır.** Tahmin bütün veritabanının ve dosyaların sıkıştırılmamış boyutunu sayar. Tek proje dışa aktarmasında zip çok daha küçük çıkar. Örnek: tahmin 8,8 MB, zip 2,3 MB. (F12b 5.2)
+
+**Araç kopyaları dışa aktarmaya girmez.** Çalışma klasörlerindeki `bin/` ve `lbin/` yalnız araçların kopyalarını taşır (çalışma başına 12–13 MB) ve yeniden üretilebilir. `manifest.json` bunları "girmeyenler"de nedeniyle yazar. Jeton ve sağlayıcıların oturum klasörleri (`claude/`, `codex/`, `bridge/`) hiçbir derinlikte girmez. (F12b 8.2, S-17)
+
+## Yük
+
+**Beş eşzamanlı çalışmadan fazlası ölçülmedi.** Yük testi senaryolu bir sağlayıcıyla, gerçek model süreleri olmadan koştu. Ölçülenler: 5 çalışma aynı anda; 60 saniyede 50.000 olay; 1,1 MB'lık bir inceleme farkı; 4 MB'lık bir günlük. En yüksek bellek 56 MB oldu; bütün hedefler tuttu. Daha fazla eşzamanlı çalışma sağlayıcının hız sınırına ve Mac'in çekirdek sayısına bağlı; denenmedi. (F12a 5.5; `docs/olcum/yuk-2026-12-02.md`)
+
+## Belge
+
+**Kullanım belgesi yalnız Türkçe.** Panel Türkçe ve İngilizce. (F12b §2, S-16)
