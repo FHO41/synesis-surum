@@ -1,6 +1,6 @@
 # Synesis kullanım kılavuzu
 
-Taslak, 4 Aralık 2026, Synesis `0.13.3`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+5 Aralık 2026, Synesis `1.0.0`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
@@ -59,7 +59,7 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 3. **Planı onayla.** Plan hazır olunca çalışma sol menüde "senden bekleyen" olarak görünür. Planı oku; uygunsa **Onayla**. Uygun değilse **Reddet**: çalışma iptal olur; isteğini düzeltip yeni bir çalışma başlatırsın.
 4. **İzle.** **İzleme** ekranında görevleri, denemeleri ve yazarın canlı kaydını görürsün. Yazara not gönderebilirsin; not bir sonraki adımında ulaşır.
 5. **İncele.** Yazar bitirince kontroller koşar ve denetçi kodu inceler. **Kod İnceleme** ekranında değişen dosyaları ve bulguları görürsün.
-6. **Birleştir.** **Rapor** ekranında ne yapıldığını, kontrollerin sonucunu ve maliyeti görürsün. Uygunsa **Ana dala birleştir** › **Birleştir**. Birleştirme yalnız yereldir. Beğenmezsen birleştirmeyi aynı yerden **Geri al**.
+6. **Birleştir.** Synesis her çalışmada projenin hafızasını da günceller: deponun içindeki `.synesis/` klasörü (mimari özeti ve kalıcı kararlar). Bu yüzden isteğin "başka dosyaya dokunma" dese de değişen dosyalarda `.synesis/architecture.md` görebilirsin. **Rapor** ekranında ne yapıldığını, kontrollerin sonucunu ve maliyeti görürsün. Uygunsa **Ana dala birleştir** › **Birleştir**. Birleştirme yalnız yereldir. Beğenmezsen birleştirmeyi aynı yerden **Geri al**.
 
 ![Planlama Odası: iki şefin planı, ortak plan ve Onayla düğmesi](goruntu/plan-onayi.webp)
 
@@ -100,6 +100,7 @@ Yeni sürümde bir sorun görürsen aynı yerde "‹önceki sürüm› sürümü
 | Motor günlüğü | `~/.synesis/engine.log` |
 | Anahtarlar ve jetonlar | macOS Anahtar Zinciri, `synesis-` ile başlayan kayıtlar |
 | Çalışmaların dalları | Her depoda `synesis/run-‹kimlik›` dalları ve `refs/synesis/` işaretleri |
+| Projenin hafızası | Her deponun içinde `.synesis/`: mimari özeti (`architecture.md`), kalıcı kararlar (`decisions/`), kodlama kuralları |
 
 Synesis veri silmez ve saklama süresi uygulamaz; kayıtlar birikir.
 

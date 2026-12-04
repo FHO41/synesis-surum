@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `0.13.3` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.0.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-Taslak, 4 Aralık 2026. Kullanım belgesi ve geri dönüş yolu belgesiyle birlikte gözden geçirilecek.
+5 Aralık 2026.
 
 ## Platform ve kurulum
 
@@ -91,3 +91,5 @@ Taslak, 4 Aralık 2026. Kullanım belgesi ve geri dönüş yolu belgesiyle birli
 ## Belge
 
 **Kullanım belgesi yalnız Türkçe.** Panel Türkçe ve İngilizce. (F12b §2, S-16)
+
+**Kılavuz yeni bir macOS hesabında bir insanla baştan sona denenmedi.** İndirmeden ilk birleştirmeye kadar olan yol iki kez makineyle denendi (GitHub'daki DMG, boş veri, panel kılavuzun sözcükleriyle sürüldü); ikincisi `0.13.3`'te varsayılanlarla geçti. Makinenin göremediği yerler: macOS'un "internetten indirildi" sorusu, Standart hesapta yönetici parolası, yeni hesapta Claude Code'un kurulumu ve `claude setup-token`. Bunlarda takılırsan kılavuzun bağlandığı Apple ve Claude Code belgelerine bak; bulduğun eksik bir sonraki sürümde düzeltilir. (F12b 5.11, H-109 C, H-112 A)
