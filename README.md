@@ -1,6 +1,6 @@
 # Synesis kullanım kılavuzu
 
-5 Aralık 2026, Synesis `1.0.0`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+6 Aralık 2026, Synesis `1.1.0`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
@@ -69,6 +69,16 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 
 ![Rapor: ana dala birleştirme kartı](goruntu/rapor.webp)
 
+## Codex'i yazar seçmek
+
+Kodu Claude yerine OpenAI'ın Codex'i de yazabilir (`1.1.0`). ChatGPT üyeliğin ya da bir OpenAI API anahtarın yeter.
+
+1. **Bağlantılar** › OpenAI kartı. Üyelikle bağlanacaksan kartta yazan satırı Terminal'de çalıştır ve tarayıcıda ChatGPT girişini onayla. Terminal "Successfully logged in" deyince sayfayı yenile. Synesis Codex'i kendi klasöründe çalıştırır; senin `~/.codex` ayarlarına dokunmaz.
+2. Kartta **Sağlık ve yetenek testi**'ni çalıştır. Test yazma adımını da dener; geçerse **Modeller** ekranında o modelin "Yazar" sütunu "kanıtlı" olur. Başka bir OpenAI modelini **Modeller**'de satırını açıp **Yetenek denemesi** ile sınarsın. Otomatik yönlendirme (Auto) yazarlığı yalnız kanıtlı modellere verir.
+3. **Ekip** › **Ana geliştirici** › **Bağlantı**'da OpenAI'ı ve modeli seç, kaydet.
+
+Codex'in okuduğu, çalıştırdığı ve değiştirdiği her şey İzleme'de Claude'unkiyle aynı biçimde görünür. Bir sınır var: Beceriler'den eklediğin, `Write` ya da `Edit` için yazılmış kancalar Codex yazarda çalışmaz, çünkü Codex dosyaları tek bir yamayla yazar ve kanca dosya yolunu alamaz. Beceriler ekranı bu satırlarda "Codex yazarda çalışmaz" yazar. `Bash` kancaları ve araçsız olaylar (`Stop`, `SessionStart`) çalışır.
+
 ## Güncelleme ve önceki sürüme dönme
 
 Synesis yeni bir sürüm çıktığında sol menüde **Yeni** gösterir. **Ayarlar** › **Sürüm ve güncelleme**'de notları okur ve **Güncelle**'ye basarsın. Synesis bir dakikadan kısa sürede kapanıp yeni sürümle açılır; önce veritabanının kopyasını alır. Yeni sürüm 90 saniye içinde açılmazsa kendiliğinden önceki sürüme döner.
@@ -89,6 +99,24 @@ Yeni sürümde bir sorun görürsen aynı yerde "‹önceki sürüm› sürümü
 
 ![Ayarlar › Dışa aktar, tek proje seçili](goruntu/disa-aktar.webp)
 
+## Proje kaldırmak
+
+**Projeler**'de projenin satırındaki **Kaldır** bir onay penceresi açar. Pencere neyin silineceğini sayılarıyla yazar: çalışmalar ve klasörleri, çalışma ağaçları, ekip ayarı, beceri izinleri, ölçüm vakaları. Neyin kalacağını da yazar: depo klasörün ve içindeki `synesis/…` dalları, olay günlüğü (görev metinleri olayların içinde kalır) ve kaldırmadan önce alınan yedek. Kırmızı **Projeyi kaldır** düğmesi, projenin adını tam yazınca açılır.
+
+- Projenin bitmemiş bir çalışması varsa (sürüyor, duraklatılmış ya da senden onay bekliyor) kaldırma kapalıdır; pencere o çalışmaya bağlantı verir. Önce onu durdur ya da bitmesini bekle.
+- Synesis silmeden önce veritabanının bir kopyasını alır (Yedekler'de `kaldirmadan-once-…`). Kopya alınamazsa hiçbir şey silinmez ve pencere nedenini yazar.
+- Harcama ve modellerin başarı sayıları bu projenin işleri olmadan yeniden hesaplanır. Kayıtlar'da projenin eski satırları "kaldırılmış proje: ‹ad›" olarak kalır.
+- Aynı depoyu sonra yeniden proje olarak ekleyebilirsin; yeni bir proje olarak başlar.
+
+## Yer açmak
+
+**Ayarlar** › **Yer aç** iki şeyi ayrı ayrı siler:
+
+- **Önbellek:** yazarların paket ve derleme önbellekleri. Bir sonraki çalışma gerekenleri yeniden indirir.
+- **Eski çalışma klasörleri:** 30 günden önce biten çalışmaların `~/.synesis/runs/` altındaki dosyaları ve kalmış çalışma ağaçları. Planlar kalır; bu çalışmaların Rapor ve İzleme ekranları açılır ve üstlerinde "Dosyalar yer açmak için silindi" yazar. Sağlayıcı dökümleri, kontrol çıktıları, kanıt görüntüleri ve canlı adımlar artık açılmaz. Veritabanındaki satırlar ve olaylar kalır.
+
+Her satır boyutunu yazar. Bir çalışma sürerken iki düğme de kapalıdır. Veritabanı değişmediği için yedek alınmaz. Yedekler, beceriler, araçlar, sürümler ve model hesaplarının oturumları bu panelin dışındadır.
+
 ## Verinin yeri
 
 | Ne | Nerede |
@@ -102,7 +130,7 @@ Yeni sürümde bir sorun görürsen aynı yerde "‹önceki sürüm› sürümü
 | Çalışmaların dalları | Her depoda `synesis/run-‹kimlik›` dalları ve `refs/synesis/` işaretleri |
 | Projenin hafızası | Her deponun içinde `.synesis/`: mimari özeti (`architecture.md`), kalıcı kararlar (`decisions/`), kodlama kuralları |
 
-Synesis veri silmez ve saklama süresi uygulamaz; kayıtlar birikir.
+Synesis kendiliğinden veri silmez ve saklama süresi uygulamaz; kayıtlar birikir. Yer gerekince: Yer açmak.
 
 ## Synesis'i kaldırma
 

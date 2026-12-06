@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.0.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.1.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-5 Aralık 2026.
+6 Aralık 2026.
 
 ## Platform ve kurulum
 
@@ -16,7 +16,7 @@ Synesis `1.0.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Modeller ve bağlantılar
 
-**Kod yazan rol yalnız Claude, DeepSeek ve Kimi Code bağlantılarında.** OpenAI'ın Codex'i (GPT) ve Gemini kurulda, denetçide ve güvenlik denetiminde çalışır, ama yazar olamaz. Codex yazma kipini reddediyor; Gemini'nin kendi kum havuzu ve kanca yolu henüz denenmedi. Ekipte yazarı bu üç sağlayıcıdan seç. Ölçüm, yazamayan bir modeli boş denemelerle ölçmez, "yazar desteklemiyor" diye atlar. (F3 §2 ve 8.4; B-16, `0.13.0`)
+**Gemini yazamaz.** Codex ChatGPT üyeliğiyle ya da anahtarla yazar (`1.1.0`); Claude, DeepSeek ve Kimi Code da yazar. Gemini kurulda, denetçide ve güvenlik denetiminde çalışır, ama yazar olamaz: Google'ın üyelik koşulları üçüncü taraf araçların üyelik girişini kullanmasına izin vermiyor, anahtarla yazar yolu da henüz denenmedi. Ölçüm, yazamayan bir modeli boş denemelerle ölçmez, "yazar desteklemiyor" diye atlar. (F3 §2 ve 8.4; B-16, `0.13.0`; 1.1 §2, H-118)
 
 **Bir sağlayıcıda, her bağlantı türü için tek hesap.** Örneğin iki ayrı Claude aboneliğini aynı anda bağlayamazsın. İki hesap yan yana duramaz. (F4 §2)
 
@@ -54,7 +54,7 @@ Synesis `1.0.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **MCP sunucularında sınırlar.** pip/uvx paketleri, tek parça ikili sunucular ve kaynaktan derlenen sunucular kurulmaz. OAuth isteyen uzak sunucular bağlanmaz. Yerel bir MCP sunucusu internete çıkamaz; internete çıkan araç uzak sunucu olarak gelmeli. (F9b1 §2, H-46.2 ve H-46.4)
 
-**Kancalar yalnız yazarda ve yalnız komut türünde.** `prompt`, `agent` ve `http` kancaları "desteklenmiyor" diye gösterilir. Çalışma ağacına yazmaya çalışan bir kanca (biçimlendirici gibi) reddedilir. Yalnız beş olay bağlanır: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`. (F9b2 §2, H-51.1–H-51.3)
+**Kancalar yalnız yazarda ve yalnız komut türünde.** `prompt`, `agent` ve `http` kancaları "desteklenmiyor" diye gösterilir. Çalışma ağacına yazmaya çalışan bir kanca (biçimlendirici gibi) reddedilir. Yalnız beş olay bağlanır: `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PostToolUse`, `Stop`. `Write`, `Edit` ya da `NotebookEdit` için yazılmış kancalar Codex yazarda çalışmaz: Codex dosyaları tek bir yamayla yazar ve yama kancaya dosya yolu vermez. Beceriler ekranı bu satırlarda "Codex yazarda çalışmaz" yazar. (F9b2 §2, H-51.1–H-51.3; 1.1 §5.2)
 
 ## Tasarım ve şablonlar
 
@@ -72,9 +72,9 @@ Synesis `1.0.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Veri
 
-**Veri silme ve saklama süresi yok.** Kayıtlar, çalışma klasörleri ve olaylar birikir; Synesis kendiliğinden temizlemez. Ne kadar yer tuttuğunu Ayarlar › Dışa aktar'ın tahmininde görürsün. (F11a §2, S2; F12b §2)
+**Saklama süresi yok.** Kayıtlar, çalışma klasörleri ve olaylar birikir; Synesis kendiliğinden temizlemez. Ayarlar › Yer aç, senin düğmenle önbelleği ve 30 günden önce biten çalışmaların klasörlerini siler. Planlar ve veritabanı satırları kalır; o çalışmaların dökümleri, kontrol çıktıları ve kanıt görüntüleri artık açılmaz. Ne kadar yer tuttuğunu Yer aç ve Dışa aktar'ın tahmini gösterir. (F11a §2, S2; F12b §2; 1.1 §5.6, S-24)
 
-**Proje kaldırılamaz.** Eklediğin bir proje, çalışmaları ve kayıtlarıyla birlikte listede kalır; Synesis'te proje silme yok. Olay kaydı yalnız eklenir ve silinemez. (F11a §2, S2; H-111)
+**Kaldırılan projenin görev metinleri olay günlüğünde kalır.** Projeyi kaldırınca çalışma klasörleri, çalışma ağaçları, ekip, beceri izinleri ve ölçüm vakaları silinir; olay günlüğü yalnız eklenir ve silinemez, bu yüzden çalışmaların istek metinleri ve kararlar olayların içinde durur. Kayıtlar ekranı bu olayları "kaldırılmış proje: <ad>" etiketiyle gösterir. Kaldırmadan önce alınan yedek Yedekler'de durur. (1.1 §5.5, S-19; H-116)
 
 **Dışa aktarılanı geri yükleyen bir düğme yok.** Zip'teki `synesis.db`, yedeklerle aynı biçimde. Onu `~/.synesis/yedek/`'e koyup Ayarlar › Yedekler'de "Bu yedeğe dön"le açabilirsin. (F12b §2)
 
