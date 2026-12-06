@@ -1,6 +1,6 @@
 # Synesis kullanım kılavuzu
 
-6 Aralık 2026, Synesis `1.1.0`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+6 Aralık 2026, Synesis `1.1.1`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
