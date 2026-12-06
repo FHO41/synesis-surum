@@ -1,6 +1,6 @@
 # Synesis kullanım kılavuzu
 
-6 Aralık 2026, Synesis `1.1.2`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+6 Aralık 2026, Synesis `1.2.0`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
@@ -68,6 +68,24 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 ![Kod İnceleme: değişen dosyalar, fark ve denetçinin bulgusu](goruntu/kod-inceleme.webp)
 
 ![Rapor: ana dala birleştirme kartı](goruntu/rapor.webp)
+
+## Kodu izlemek
+
+Sol menüde **Kod** ya da İzleme'de **Kodu izle**, yazarın yazdığı kodu yazıldığı anda gösterir. Üstte çalışmanın görevleri durur; her biri durumunu yazar: Sırada, Yazılıyor, Bitti ya da Durdu.
+
+- **Dosyalar:** görevin değiştirdiği dosyalar, klasörlerine göre, eklenen ve silinen satır sayılarıyla. Yazılan dosyanın yanında bir nokta durur. **Tüm dosyalar** görevin kodundaki bütün dosyaları gösterir; birine basınca o dosya açılır.
+- **Kod:** açık dosya, renkli ve salt okunur. Eklenen satırlar yeşil zeminde `+` işaretiyle durur. Silinen satırlar katlanır; "N satır silindi · göster" onları açar. Yeni dosya, silinen dosya ve taşınan dosya ağaçta "Yeni", "Silindi", "Taşındı" diye yazar.
+- **Adımlar:** yazarın canlı kaydı ve not kutusu, İzleme'dekinin aynısı.
+
+**Takip.** Ekran açılınca yazılan görevi ve dosyayı kendisi seçer ve "Yazarı takip ediyor" yazar. Yazar başka bir dosyaya geçince ekran da geçer; yeni yazılan satırlar kısa bir süre parlar. Kendin bir görev ya da dosya seçersen takip durur; **Takip et** onu yeniden başlatır.
+
+**Satıra not.** Satır numarasına bas; Shift ile basınca aralık seçilir. Klavyeden: kodun içinde ok tuşlarıyla satıra gel, Enter'a bas. Açılan kutuya notunu yaz, **Notu gönder**. Not, satırın metniyle birlikte yazara bir sonraki adımında ulaşır ve Adımlar'daki notlarda `dosya:satır` olarak görünür; ona basınca kod o satıra gider. Yalnız yazılmakta olan bir göreve not bırakabilirsin.
+
+**VS Code'da aç.** Dosyayı senin VS Code'unda, o satırda açar. Kod ancak birleştirince senin klasörüne geçtiği için düğme yalnız birleştirilmiş çalışmada açıktır; öncesinde yanında "Birleştirince açılır" yazar. VS Code kurulu değilse dosya Finder'da gösterilir. Bu düğme telefonda yok.
+
+**Bitmiş çalışmalar.** Kod ekranı biten çalışmada da açılır. Kod çalışma kopyasından okunur; kopya silindiyse çalışmanın dalından. Dal da silindiyse ekran "Bu çalışmanın kodu artık yok" yazar; plan, rapor ve kayıtlar durur.
+
+**Telefonda** üç bölme sekme olur: Dosyalar, Kod, Adımlar.
 
 ## Codex'i yazar seçmek
 

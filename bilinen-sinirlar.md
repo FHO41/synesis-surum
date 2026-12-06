@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.1.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.2.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 6 Aralık 2026.
 
@@ -35,6 +35,18 @@ Synesis `1.1.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Bir çalışma başladığı ekiple kalır.** Kurulu ya da ekibi çalışma başladıktan sonra değiştirirsen o çalışma eski ekiple sürer. Bir koltuğun bağlantısı koptuysa (örneğin OpenAI oturumu kapandıysa) planı Reddet ya da çalışmayı iptal et, ekibi düzelt, yeni bir çalışma başlat. (Makine provası, 4 Aralık 2026; B-19, `0.13.3`)
 
 **Kurulun ve denetçilerin canlı akışı yok.** Onların çıktısı iş bitince görünür; canlı akış yalnız yazarda. (F7.5 §2, sapma 2)
+
+## Kod ekranı
+
+**Geçmiş adım adım geri sarılmaz.** Kod ekranı dosyanın şimdiki hâlini ve çalışmanın başladığı commit'e göre farkını gösterir. Yazarın bir dosyayı hangi sırayla değiştirdiğini adım adım geri saramazsın: motor her yazma adımında dosyanın kopyasını tutmuyor. Adımların sırası Adımlar bölmesinde ve İzleme'de durur. (1.2 §2)
+
+**1 MiB üstü dosyada yalnız ilk 2000 satır gösterilir.** Ekran dosyanın kısaltıldığını yazar. İkili dosyalar (görüntü, arşiv gibi) gösterilmez, yalnız boyutları yazar. Dosyanın tamamını görmek için çalışmayı birleştirip kendi düzenleyicinde açarsın. (1.2 §5.1, 8.1 madde 4)
+
+**Satır notu, bırakıldığı andaki satır numarasında durur.** Yazar dosyayı sonra değiştirirse kod ekranındaki not işareti başka bir satıra düşebilir. Notun metni yazara giderken satırın o anki metnini de taşır, yazar hangi satırı kastettiğini bilir; notlar listesindeki `dosya:satır` da bırakıldığı yeri gösterir. (1.2 §5.3; canlı deneme, 6 Aralık 2026)
+
+**Depoya commit'lenmiş sembolik bağ açılmaz.** Bitmiş çalışmanın kodu daldan okunurken bir sembolik bağ, deponun içini gösterse bile açılmaz; ekran yolun reddedildiğini yazar. Bağın gösterdiği dosyayı ağaçtan kendi yolundan açarsın. (1.2 §5.1; canlı deneme, 6 Aralık 2026)
+
+**"VS Code'da aç" yalnız birleştirilmiş çalışmada çalışır.** Birleştirmeden önce kod Synesis'in çalışma kopyasındadır; orada yaptığın bir değişiklik yazarın işine karışırdı. Düğme o zamana kadar kapalı durur ve "Birleştirince açılır" yazar. Birleştirmeden önce kodu Kod ekranında okur, satırına not bırakırsın. (1.2 §5.4, S-28)
 
 ## Kontroller ve kapılar
 
