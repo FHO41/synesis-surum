@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.1.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.1.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 6 Aralık 2026.
 
@@ -92,4 +92,4 @@ Synesis `1.1.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Kullanım belgesi yalnız Türkçe.** Panel Türkçe ve İngilizce. (F12b §2, S-16)
 
-**Kılavuz yeni bir macOS hesabında bir insanla baştan sona denenmedi.** İndirmeden ilk birleştirmeye kadar olan yol iki kez makineyle denendi (GitHub'daki DMG, boş veri, panel kılavuzun sözcükleriyle sürüldü); ikincisi `0.13.3`'te varsayılanlarla geçti. Makinenin göremediği yerler: macOS'un "internetten indirildi" sorusu, Standart hesapta yönetici parolası, yeni hesapta Claude Code'un kurulumu ve `claude setup-token`. Bunlarda takılırsan kılavuzun bağlandığı Apple ve Claude Code belgelerine bak; bulduğun eksik bir sonraki sürümde düzeltilir. (F12b 5.11, H-109 C, H-112 A)
+**Kılavuz yeni bir macOS hesabında bir insanla baştan sona denenmedi.** İndirmeden ilk birleştirmeye kadar olan yol üç kez makineyle denendi (GitHub'daki DMG, boş veri, panel kılavuzun sözcükleriyle sürüldü); son ikisi `0.13.3` ve `1.1.1`'de varsayılanlarla geçti. Makinenin göremediği yerler: macOS'un "internetten indirildi" sorusu, Standart hesapta yönetici parolası, yeni hesapta Claude Code'un kurulumu ve `claude setup-token`. Bunlarda takılırsan kılavuzun bağlandığı Apple ve Claude Code belgelerine bak; bulduğun eksik bir sonraki sürümde düzeltilir. (F12b 5.11, H-109 C, H-112 A; makine provası `1.1.1`, 6 Aralık 2026)
