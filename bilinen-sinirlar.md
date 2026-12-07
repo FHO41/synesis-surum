@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.2.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-6 Aralık 2026.
+7 Aralık 2026.
 
 ## Platform ve kurulum
 
@@ -81,6 +81,20 @@ Synesis `1.2.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Şefler ve denetçi A/B ile ölçülmez.** Ölçüm yalnız yazar modellerini karşılaştırır; denetçi sabittir. (F10a §2, H-57.3; F12a §2, S-10)
 
 **Çeviri hattı yalnız JSON yerelleştirme dosyalarını tanır.** `.strings`, `.arb`, `.po` ve Android XML henüz yok. (F5 8.2; F12a §2, S-11)
+
+## Ajanlar ve araştırma hattı
+
+**Seçilen fikirden oyun yapılmaz.** "Bunu yap" seçimi kaydeder ve raporu araştırma deposuna birleştirir; çalışma orada biter. Oyunu yazan Üretim şefi, onu denetleyen Denetçi ve mağaza adımları `1.3.1` ve `1.3.2` ile gelir. O zamana kadar seçim Hat'ta "Seçildi" olarak durur. (1.3 §5.5 ve §5.12)
+
+**Araştırma deposunun yeri panelden değiştirilmez.** Depo `~/Oyunlar/arastirma`. Motor yeri `line.root` ayarından okur, ama bu ayarın paneldeki alanı `1.3.1` ile gelir. (1.3.0 planı, Görev 11)
+
+**Tek hat var: oyun araştırması.** Yeni ajan ekleyebilir ve düzenleyebilirsin, ama kendi hattını kuramazsın; akışları sürükle-bırak düzenleyen bir ekran yok. Bir araştırma bitmeden ikincisi başlamaz. (1.3 §5.12; H-133)
+
+**Zaman yalnız Synesis açıkken işler.** Synesis kapalıyken geçen pazartesi kaybolmaz: açılınca o araştırma bir kez yapılır. Birkaç pazartesi kaçtıysa da tek araştırma yapılır. (1.3 §2, §5.1 ve kabul ölçütü 7)
+
+**Sayılar yalnız ücretsiz kaynaklardan gelir.** Araştırmacı App Store listelerini ve sayfalarını, AppBrain'i ve Google Play'i okur. Ücretli pazar verisi (gelir ve indirme tahmini satan servisler) yok. Kaynağı gösterilemeyen sayıyı motor siler ve "kaynak yok" yazar; bu yüzden bazı kartlarda gelir ya da indirme sayısı boş kalır. (1.3 §8 karar 4; `docs/yayin/v13-kaynaklar.md`)
+
+**İnternet listesi yalnız Claude ve Codex bağlantısında çalışır.** Başka bir sağlayıcıya bağlı ajana adres verilemez; motor kaydı reddeder ve panel nedenini yazar. (1.3 §3 ve §5.1)
 
 ## Veri
 
