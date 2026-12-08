@@ -1,6 +1,6 @@
 # Synesis kullanım kılavuzu
 
-7 Aralık 2026, Synesis `1.3.0`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+8 Aralık 2026, Synesis `1.3.1`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
@@ -101,22 +101,22 @@ Codex'in okuduğu, çalıştırdığı ve değiştirdiği her şey İzleme'de Cl
 
 `1.3.0` ile Synesis'e ajanlar geldi. Ajan, kendi işi, modeli, talimatı ve izinleri olan bir çalışandır. İlk hat oyun stüdyosu hattıdır: Araştırmacı ajan yurt dışında tutmuş küçük mobil oyunları bulur, sen birini seçersin.
 
-**Ajanlar.** Sol menüde **Ajanlar** dört hazır ajanı listeler: Araştırmacı, Üretim şefi, Denetçi ve Mağaza hazırlayıcı. Bu sürümde yalnız Araştırmacı iş yapar; ötekiler `1.3.1` ve `1.3.2` ile çalışmaya başlar. Bir ajana basınca düzenleyici açılır:
+**Ajanlar.** Sol menüde **Ajanlar** dört hazır ajanı listeler: Araştırmacı, Üretim şefi, Denetçi ve Mağaza hazırlayıcı. Araştırmacı fikir bulur; `1.3.1` ile Üretim şefi oyunu yazar, Denetçi denetler. Mağaza hazırlayıcı `1.3.2` ile çalışmaya başlar. Bir ajana basınca düzenleyici açılır:
 
 - **Ad ve iş tanımı:** ajanın adı ve birkaç cümlelik işi. İş tanımı Hat ekranındaki kartta görünür.
 - **Bağlantı ve model:** ajanın hangi hesapla, hangi modelle çalışacağı. Bağlantı seçmezsen ajan projenin yazar koltuğunda çalışır.
 - **Talimat:** ajanın her işinin başına eklenen metin, en çok 8000 karakter.
 - **Araçlar ve beceriler:** ajan yalnız burada açtığın MCP araçlarını ve becerileri kullanır. Listeye Beceriler ekranında onayladıkların gelir.
 - **İnternet:** ajanın gidebileceği adresler. Listede olmayan her adres kapalıdır; liste boşsa ajan internete hiç çıkmaz. Bir adrese bekleme verirsen (örneğin AppBrain için 2000 ms) ajan o adrese iki bağlantı arasında en az o kadar bekler. İnternet listesi yalnız Claude ve Codex bağlantısında çalışır.
-- **Harcama:** çalışma başına OceanAPI ve Azure kredisi üst sınırı. Boş bırakırsan o kredi harcanmaz. Bu sürümde hiçbir ajan kredi harcamaz.
+- **Harcama:** çalışma başına OceanAPI ve Azure kredisi üst sınırı. Boş bırakırsan o kredi harcanmaz. Kredi yalnız senin onayınla harcanır (bkz. Oyun yapımı).
 - **Zaman:** yok, haftalık ya da günlük, saatiyle. Araştırmacı her pazartesi 09:00'da başlar. Zaman yalnız Synesis açıkken işler.
 
 **Kapat** ajanı durdurur: zamanı işlemez, hatta başlatılamaz. **Aç** onu geri açar. **Kopyala** ajanın bir kopyasından yeni bir ajan açar; **Yeni ajan** boş bir ajan açar. Hazır bir ajanı **Varsayılana dön** ile Synesis'in verdiği hâle döndürürsün; talimat, model, izinler ve zaman geri döner, düğme bir kez daha "Evet, ilk hâline dön" ister.
 
 **Hat.** Sol menüde **Hat**, oyun stüdyosu hattını gösterir:
 
-- **Seni bekleyenler:** senden karar bekleyen işler. Bu sürümde iki şey burada durur: fikir seçimi ve denemeleri tükenen bir araştırma. İkincisinde "İzleme'de aç" nedeni gösterir; oradan bir deneme daha verir ya da durdurursun.
-- **Hattaki işler:** her araştırma bir satır. Satır aşamasını (Araştırma, Seçim, Bitti), ajanı ve son durumu yazar. Satırı açınca kim neyi ne zaman yaptı, sırayla görünür.
+- **Seni bekleyenler:** senden karar bekleyen işler: fikir seçimi, denemeleri tükenen bir çalışma, bir oyunun görsel harcaması ve açılamayan bir oyun projesi. Denemeleri tükenen çalışmada "İzleme'de aç" nedeni gösterir; oradan bir deneme daha verir ya da durdurursun.
+- **Hattaki işler:** her araştırma ve her oyun bir satır. Satır aşamasını, ajanı ve son durumu yazar. Satırı açınca kim neyi ne zaman yaptı, sırayla görünür.
 - **Ajanlar:** hattaki ajanlar, çalışıyor ya da boşta, ve sıradaki işin saati.
 
 Pazartesiyi beklemek istemezsen **Şimdi araştır**'a bas. Bir araştırma sürerken düğme kapalıdır ve nedenini yazar. Synesis kapalıyken bir pazartesi geçtiyse açılınca o araştırma bir kez yapılır; sonra zaman bir sonraki pazartesiye geçer.
@@ -128,7 +128,44 @@ Pazartesiyi beklemek istemezsen **Şimdi araştır**'a bas. Bir araştırma sür
 - **Bunu yap:** o fikri seçer. Açılan kutuya isteğe bağlı bir not yazabilirsin (en çok 2000 karakter).
 - **Hiçbiri:** hiçbir fikri seçmez. Notun bir sonraki araştırmaya yön verir, örneğin "kart ya da tahta oyunu bak".
 
-Seçimden sonra rapor araştırma deposuna birleşir ve çalışma biter. Notun bir sonraki araştırmanın isteminde görünür. Seçilen fikirden oyun yapımı `1.3.1` ile gelir; o zamana kadar seçim "Seçildi" olarak durur.
+Seçimden sonra rapor araştırma deposuna birleşir ve çalışma biter. Notun bir sonraki araştırmanın isteminde görünür. Seçtiğin fikirden Synesis oyun projesini kendisi açar; Fikirler ekranı oyunun sırada mı, açıldı mı olduğunu yazar ve **Oyunu aç** ile oyunun çalışmasına gidersin.
+
+## Oyun yapımı
+
+`1.3.1` ile Fikirler'de seçtiğin fikir oynanabilir, denetlenmiş bir oyuna dönüşür. Oyunu Üretim şefi yazar, Denetçi denetler; motor her adımda oyunu kendisi derler ve oynatır.
+
+**Proje kendiliğinden açılır.** Seçimden sonra Synesis Oyunlar klasöründe oyuna kısa bir adla bir klasör açar (örneğin `~/Oyunlar/renk-kavanozu`; ad alınmışsa `-2`, `-3`), içine Phaser 3 ve Capacitor 7 başlangıç kodunu yazar, ilk commit'i atar, projeyi kaydeder ve oyun yapımı çalışmasını başlatır. Oyun denemesinin görünmez tarayıcısı henüz indirilmemişse önce onu indirir (105 MB, bir kez). Klasörde senin bir dosyan varsa oraya yazmaz; proje açılamazsa iş Hat'ta "Seni bekleyenler"e düşer, nedeni yazar ve **Yeniden dene** ile tekrar denersin.
+
+**Aynı anda tek oyun yapılır.** Bir oyun yapımda ya da denetimdeyken yeni seçim sıraya girer; Hat'ta "Sırada 1" yazar. Sıradaki oyun, önceki oyun bitince ya da senden bir karar beklemeye başlayınca açılır.
+
+**Oyunlar klasörü.** Ayarlar'da **Oyunlar klasörü** yeni oyunların açılacağı yeri gösterir (varsayılan `~/Oyunlar`). **Klasör seç** ile değiştirir, **Varsayılana dön** ile geri alırsın. Klasör ev klasörünün içinde olmalı ve Synesis'in kendi klasöründe olmamalı; Synesis'in klasörüne giden bir kısayol da reddedilir. Klasörü değiştirmek eski oyunları taşımaz; onlar yerinde kalır.
+
+**Üç aşama.** Oyun yapımı çalışması üç fazdan geçer:
+
+1. **Oyun belgesi:** Üretim şefi oyunun kurallarını, ekranlarını ve varlık listesini yazar (`docs/oyun.md`, `docs/varliklar.json`, `tests/deneme.json`). Görselleri ve sesleri önce Synesis'le gelen Kenney CC0 kütüphanesinden seçer (11 paket, uygulamanın içinde; internetten indirilmez); üretilmesi gerekenleri listeler.
+2. **Yapım:** Üretim şefi oyunu başlangıç kodunun üstünde oynanabilir hâle getirir: kurallar, ekranlar, varlıklar, ses, kayıt ve iki dil.
+3. **Denetim:** Denetçi oyunu oyun belgesine göre denetler; eksikleri Üretim şefine geri yollar.
+
+Hat'taki satır dört parçalı bir çizgiyle nerede olduğunu gösterir (örneğin "2/4 · Yapım"). Dördüncü parça Mağaza'dır; `1.3.2` ile gelir, o zamana kadar "sonra" yazar. Bitmiş oyun "3/4 · Bitti; mağaza sonra" olarak durur.
+
+**Kenney kütüphanesi.** Synesis, Kenney'nin 11 CC0 paketini (kart, zar, taş, harf karosu, bulmaca, arayüz, oyun ikonları, 1-bit karolar, arayüz ve kumarhane sesleri, kısa müzik parçaları; toplam 3.416 dosya, 22 MB) uygulamanın içinde taşır. Üretim şefi dosyaları oradan oyuna kopyalar ve her dosyayı lisansıyla `public/varliklar/LISANSLAR.json`'a yazar. kenney.nl otomatik indirmeyi reddettiği için paketler Kenney'nin kendi OpenGameArt yüklemelerinden alınır; kütüphanenin `katalog.json` dosyası her dosyanın paketini, sha256'sını ve lisansını yazar.
+
+**Görsel harcaması senin onayınla.** Üretilecek görsel varsa oyun belgesinden sonra çalışma durur ve harcama kartı açılır: "3 görsel, OceanAPI, bugün kalan 17". Kart Hat'ta "Seni bekleyenler"de ve oyunun İzleme ekranında görünür. **Görseller** listesinde her görselin istemi ve CC0 yedeği yazar.
+
+- **Onayla:** o görseller OceanAPI ile üretilir. Onay yalnız o liste için geçerlidir; Synesis günde en çok 20 görsel ister, başarısız istekler de sayılır.
+- **Reddet:** hiçbir görsel üretilmez, CC0 yedekleri kullanılır. Yedeği olmayan bir görsel varsa oyun durur; düğme bunu söyler ve bir kez daha "Evet, reddet" ister.
+
+**Motorun denetimleri.** Ajanın "oldu" demesi kanıt sayılmaz. Motor her denemeden sonra ve her faz sonunda şu denetimleri kendisi çalıştırır:
+
+- **varliklar:** varlık listesi kurallarına uyuyor mu; Yapım fazının sonundan başlayarak listedeki her dosya da oyunda mı (üretilecek bir görselin yerinde CC0 yedeği de olabilir).
+- **derleme:** web derlemesi ve `cap sync` her denemeden sonra; Android ve iOS derlemesi her faz sonunda.
+- **oyun-deneme:** oyun görünmez bir tarayıcıda açılır (dikey 390×844 ya da yatay 844×390): 5 saniyede yüklenmeli, konsolda hata olmamalı, ekran boş olmamalı ve `tests/deneme.json`'daki adımlar beklenen yere varmalı.
+- **tasma:** her yazı kendi kutusuna sığıyor mu.
+- **lisans:** `public/varliklar` altındaki her dosyanın `LISANSLAR.json`'da kaydı var mı.
+
+Faz sonundaki bir denetim kalırsa bulgular Üretim şefine geri gider ve düzeltir; bu en çok 3 kez olur. Üçüncü turda da kalırsa çalışma durur ve İzleme'de nedenini yazar.
+
+**Paketler.** Oyun bitince web paketi, Android hata ayıklama paketi (APK) ve iOS simülatör uygulaması, oynatma ekran görüntüleriyle birlikte çalışmanın klasörüne kopyalanır. Hat'taki satırda **Paketleri göster** o klasörü Finder'da açar. Synesis oyunu mağazaya göndermez; mağaza adımları `1.3.2` ile gelir.
 
 ## Güncelleme ve önceki sürüme dönme
 

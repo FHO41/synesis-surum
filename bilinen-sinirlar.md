@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 7 Aralık 2026.
 
@@ -84,10 +84,6 @@ Synesis `1.3.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Ajanlar ve araştırma hattı
 
-**Seçilen fikirden oyun yapılmaz.** "Bunu yap" seçimi kaydeder ve raporu araştırma deposuna birleştirir; çalışma orada biter. Oyunu yazan Üretim şefi, onu denetleyen Denetçi ve mağaza adımları `1.3.1` ve `1.3.2` ile gelir. O zamana kadar seçim Hat'ta "Seçildi" olarak durur. (1.3 §5.5 ve §5.12)
-
-**Araştırma deposunun yeri panelden değiştirilmez.** Depo `~/Oyunlar/arastirma`. Motor yeri `line.root` ayarından okur, ama bu ayarın paneldeki alanı `1.3.1` ile gelir. (1.3.0 planı, Görev 11)
-
 **Tek hat var: oyun araştırması.** Yeni ajan ekleyebilir ve düzenleyebilirsin, ama kendi hattını kuramazsın; akışları sürükle-bırak düzenleyen bir ekran yok. Bir araştırma bitmeden ikincisi başlamaz. (1.3 §5.12; H-133)
 
 **Zaman yalnız Synesis açıkken işler.** Synesis kapalıyken geçen pazartesi kaybolmaz: açılınca o araştırma bir kez yapılır. Birkaç pazartesi kaçtıysa da tek araştırma yapılır. (1.3 §2, §5.1 ve kabul ölçütü 7)
@@ -95,6 +91,24 @@ Synesis `1.3.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Sayılar yalnız ücretsiz kaynaklardan gelir.** Araştırmacı App Store listelerini ve sayfalarını, AppBrain'i ve Google Play'i okur. Ücretli pazar verisi (gelir ve indirme tahmini satan servisler) yok. Kaynağı gösterilemeyen sayıyı motor siler ve "kaynak yok" yazar; bu yüzden bazı kartlarda gelir ya da indirme sayısı boş kalır. (1.3 §8 karar 4; `docs/yayin/v13-kaynaklar.md`)
 
 **İnternet listesi yalnız Claude ve Codex bağlantısında çalışır.** Başka bir sağlayıcıya bağlı ajana adres verilemez; motor kaydı reddeder ve panel nedenini yazar. (1.3 §3 ve §5.1)
+
+## Oyun yapımı
+
+**Mağaza adımları yok.** Synesis oyunu yapar, denetler ve paketler (web, Android hata ayıklama APK'sı, iOS simülatör uygulaması), ama imzalı paket, mağaza metinleri ve görselleri, mağaza kaydı ve gönderme `1.3.2` ile gelir. Hat'taki dördüncü parça (Mağaza) o zamana kadar "sonra" yazar. (1.3 §5.12, satır 1.3.1)
+
+**Dört oyun denetimi var, `preflight` yok.** `derleme`, `oyun-deneme`, `tasma` ve `lisans` (ve varlık listesinin `varliklar` denetimi) her denemede ve her faz sonunda çalışır; `varliklar` Yapım fazının sonundan başlayarak listedeki dosyaların oyunda olduğuna da bakar. Google Play'in `preflight` denetimi imzalı AAB'ye bakar; imzalı paket `1.3.2`'de olduğu için `preflight` de onunla gelir. (1.3.1 planı, şartnameden fark 2; H-135 A)
+
+**Kenney kütüphanesi sabit 11 paket.** Üretim şefi CC0 görsel ve sesi yalnız uygulamayla gelen kütüphaneden alır; başka paket istersen yeni bir Synesis sürümü gerekir. Kütüphanede sprite sheet, vektör ve örnek resimler yok; 1-bit paketi yalnız karo sayfası olarak gelir. Docker kum havuzundaki bir oyun kütüphaneyi göremez (yazarın komutları kapta çalışır). kenney.nl otomatik indirmeyi reddettiği için Synesis oraya hiç gitmez. (1.3.1 planı, Görev 18; H-141 A)
+
+**Görseller yalnız OceanAPI'den.** Azure kredisi 17 Kasım 2026'da bitti; `1.3.1` Azure'u kullanmaz. OceanAPI reddederse araç bunu söyler ve Üretim şefi CC0 yedeği kullanır. Azure kredisi yenilenince eklenir. Synesis günde en çok 20 görsel ister; ses hiç üretilmez. (1.3.1 planı, şartnameden fark 1; H-135 A)
+
+**Aynı anda tek oyun yapılır.** Bir oyun yapımda ya da denetimdeyken yeni seçim sırada bekler. Senden karar bekleyen (görsel harcaması, faz onayı) ya da duran bir oyun sırayı tutmaz; sıradaki oyun açılır. (1.3 §5.2)
+
+**Android ve iOS derlemesi yalnız faz sonunda.** Yerel derleme web derlemesinden uzun sürüyor (ölçüm: Android ilk derleme 56 sn, sonrakiler 5 sn; iOS simülatör 11 sn) ve ilk Android derlemesi yaklaşık 1 GB Gradle önbelleği indiriyor. Bu yüzden her denemeden sonra yalnız web derlemesi ve `cap sync` çalışır; Android ve iOS derlemesi her faz kapısında çalışır. Bir denemenin Android'i bozduğu, faz sonuna kadar görünmez. (1.3.1 planı, "My calls"; `docs/yayin/v131-arac-zinciri.md`)
+
+**Oyunlar klasörünü değiştirmek eski oyunları taşımaz.** Ayarlar'daki Oyunlar klasörü yalnız bundan sonra açılacak oyunların yeridir. Eski oyunlar eski yerinde kalır ve Synesis onları orada çalıştırmayı sürdürür. Araştırma deposu da taşınmaz: bir sonraki araştırma yeni klasörde yeni bir `arastirma` deposu açar; eski raporlar eski depoda kalır ve Fikirler ekranında açılmayı sürdürür. Bir oyunu taşımak istersen klasörü kendin taşır, projeyi Synesis'te yeniden eklersin. (1.3 §5.3)
+
+**Oyunun klasörü ev klasöründe olmalı.** Oyunlar klasörü ev klasörünün içinde, Synesis'in kendi klasörünün (`~/.synesis`) dışında olmalı; oraya giden bir kısayol da reddedilir. Dış diske oyun açılmaz. (1.3.1 planı, Görev 12)
 
 ## Veri
 
