@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-7 Aralık 2026.
+9 Aralık 2026.
 
 ## Platform ve kurulum
 
@@ -94,13 +94,17 @@ Synesis `1.3.1` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Oyun yapımı
 
-**Mağaza adımları yok.** Synesis oyunu yapar, denetler ve paketler (web, Android hata ayıklama APK'sı, iOS simülatör uygulaması), ama imzalı paket, mağaza metinleri ve görselleri, mağaza kaydı ve gönderme `1.3.2` ile gelir. Hat'taki dördüncü parça (Mağaza) o zamana kadar "sonra" yazar. (1.3 §5.12, satır 1.3.1)
+**Mağaza adımları yok.** Synesis oyunu yapar, denetler ve paketler (web, Android hata ayıklama APK'sı, iOS simülatör uygulaması), ama imzalı paket, mağaza metinleri ve görselleri, mağaza kaydı ve gönderme `1.3.3` ile gelir. Hat'taki dördüncü parça (Mağaza) o zamana kadar "sonra" yazar. (1.3 §5.12, satır 1.3.1; H-144 A)
 
-**Dört oyun denetimi var, `preflight` yok.** `derleme`, `oyun-deneme`, `tasma` ve `lisans` (ve varlık listesinin `varliklar` denetimi) her denemede ve her faz sonunda çalışır; `varliklar` Yapım fazının sonundan başlayarak listedeki dosyaların oyunda olduğuna da bakar. Google Play'in `preflight` denetimi imzalı AAB'ye bakar; imzalı paket `1.3.2`'de olduğu için `preflight` de onunla gelir. (1.3.1 planı, şartnameden fark 2; H-135 A)
+**Dört oyun denetimi var, `preflight` yok.** `derleme`, `oyun-deneme`, `tasma` ve `lisans` (ve varlık listesinin `varliklar` denetimi) her denemede ve her faz sonunda çalışır; `varliklar` Yapım fazının sonundan başlayarak listedeki dosyaların oyunda olduğuna da bakar. Google Play'in `preflight` denetimi imzalı AAB'ye bakar; imzalı paket `1.3.3`'te olduğu için `preflight` de onunla gelir. (1.3.1 planı, şartnameden fark 2; H-135 A)
 
 **Kenney kütüphanesi sabit 11 paket.** Üretim şefi CC0 görsel ve sesi yalnız uygulamayla gelen kütüphaneden alır; başka paket istersen yeni bir Synesis sürümü gerekir. Kütüphanede sprite sheet, vektör ve örnek resimler yok; 1-bit paketi yalnız karo sayfası olarak gelir. Docker kum havuzundaki bir oyun kütüphaneyi göremez (yazarın komutları kapta çalışır). kenney.nl otomatik indirmeyi reddettiği için Synesis oraya hiç gitmez. (1.3.1 planı, Görev 18; H-141 A)
 
 **Görseller yalnız OceanAPI'den.** Azure kredisi 17 Kasım 2026'da bitti; `1.3.1` Azure'u kullanmaz. OceanAPI reddederse araç bunu söyler ve Üretim şefi CC0 yedeği kullanır. Azure kredisi yenilenince eklenir. Synesis günde en çok 20 görsel ister; ses hiç üretilmez. (1.3.1 planı, şartnameden fark 1; H-135 A)
+
+**Üretilmiş görseli lisans kaydından tanır.** `varliklar` denetimi, üretilecek bir görselin yolundaki dosyanın gerçekten üretildiğini `LISANSLAR.json`'daki `uretildi:` kaydından anlar; bu kaydı görsel aracı yazar. Yazar `LISANSLAR.json`'u da düzenleyebildiği için, görselin yoluna konmuş bir yedeği "üretildi" diye kaydederse denetim bunu yakalamaz; yalnız inceleme yakalar. (1.3.2 planı, Görev A1)
+
+**Taşma denetimi Chrome'un yazı tipiyle ölçer.** Bölünmüş kelime denetimi oyunu görünmez Chrome'da açar ve satırları oradaki yazı tipiyle okur. Yalnız Android'in yazı tipinde bölünen bir kelime (APK'da "Soun/d on") görünmez. 1.3.1 ile açılmış oyunlar satırları ölçmez; onlarda bu denetim yalnız kutuya ve ekrana bakar. (1.3.2 planı, Görev A7)
 
 **Aynı anda tek oyun yapılır.** Bir oyun yapımda ya da denetimdeyken yeni seçim sırada bekler. Senden karar bekleyen (görsel harcaması, faz onayı) ya da duran bir oyun sırayı tutmaz; sıradaki oyun açılır. (1.3 §5.2)
 
