@@ -101,7 +101,7 @@ Codex'in okuduğu, çalıştırdığı ve değiştirdiği her şey İzleme'de Cl
 
 `1.3.0` ile Synesis'e ajanlar geldi. Ajan, kendi işi, modeli, talimatı ve izinleri olan bir çalışandır. İlk hat oyun stüdyosu hattıdır: Araştırmacı ajan yurt dışında tutmuş küçük mobil oyunları bulur, sen birini seçersin.
 
-**Ajanlar.** Sol menüde **Ajanlar** dört hazır ajanı listeler: Araştırmacı, Üretim şefi, Denetçi ve Mağaza hazırlayıcı. Araştırmacı fikir bulur; `1.3.1` ile Üretim şefi oyunu yazar, Denetçi denetler. Mağaza hazırlayıcı `1.3.2` ile çalışmaya başlar. Bir ajana basınca düzenleyici açılır:
+**Ajanlar.** Sol menüde **Ajanlar** dört hazır ajanı listeler: Araştırmacı, Üretim şefi, Denetçi ve Mağaza hazırlayıcı. Araştırmacı fikir bulur; `1.3.1` ile Üretim şefi oyunu yazar, Denetçi denetler. `1.3.3` ile Mağaza hazırlayıcı oyunun mağaza metinlerini ve vitrin sahnesini yazar (bkz. Mağaza). Bir ajana basınca düzenleyici açılır:
 
 - **Ad ve iş tanımı:** ajanın adı ve birkaç cümlelik işi. İş tanımı Hat ekranındaki kartta görünür.
 - **Bağlantı ve model:** ajanın hangi hesapla, hangi modelle çalışacağı. Bağlantı seçmezsen ajan projenin yazar koltuğunda çalışır.
@@ -146,7 +146,7 @@ Seçimden sonra rapor araştırma deposuna birleşir ve çalışma biter. Notun 
 2. **Yapım:** Üretim şefi oyunu başlangıç kodunun üstünde oynanabilir hâle getirir: kurallar, ekranlar, varlıklar, ses, kayıt ve iki dil.
 3. **Denetim:** Denetçi oyunu oyun belgesine göre denetler; eksikleri Üretim şefine geri yollar.
 
-Hat'taki satır dört parçalı bir çizgiyle nerede olduğunu gösterir (örneğin "2/4 · Yapım"). Dördüncü parça Mağaza'dır; `1.3.2` ile gelir, o zamana kadar "sonra" yazar. Bitmiş oyun "3/4 · Bitti; mağaza sonra" olarak durur.
+`1.3.3` ile dördüncü bir faz gelir: **Mağaza paketi** (bkz. Mağaza). Hat'taki satır dört parçalı bir çizgiyle nerede olduğunu gösterir (örneğin "2/4 · Yapım"). Mağazaya yüklenen oyun "4/4 · Bitti; mağazada" olarak durur. `1.3.3`'ten önce başlamış bir oyun başladığı şablonla, mağaza fazı olmadan biter; satırı "3/4 · Bitti; mağaza sonra" yazar.
 
 **Kenney kütüphanesi.** Synesis, Kenney'nin 11 CC0 paketini (kart, zar, taş, harf karosu, bulmaca, arayüz, oyun ikonları, 1-bit karolar, arayüz ve kumarhane sesleri, kısa müzik parçaları; toplam 3.416 dosya, 22 MB) uygulamanın içinde taşır. Üretim şefi dosyaları oradan oyuna kopyalar ve her dosyayı lisansıyla `public/varliklar/LISANSLAR.json`'a yazar. kenney.nl otomatik indirmeyi reddettiği için paketler Kenney'nin kendi OpenGameArt yüklemelerinden alınır; kütüphanenin `katalog.json` dosyası her dosyanın paketini, sha256'sını ve lisansını yazar.
 
@@ -165,7 +165,36 @@ Hat'taki satır dört parçalı bir çizgiyle nerede olduğunu gösterir (örne�
 
 Faz sonundaki bir denetim kalırsa bulgular Üretim şefine geri gider ve düzeltir; bu en çok 3 kez olur. Üçüncü turda da kalırsa çalışma durur ve İzleme'de nedenini yazar.
 
-**Paketler.** Oyun bitince web paketi, Android hata ayıklama paketi (APK) ve iOS simülatör uygulaması, oynatma ekran görüntüleriyle birlikte çalışmanın klasörüne kopyalanır. Hat'taki satırda **Paketleri göster** o klasörü Finder'da açar. Synesis oyunu mağazaya göndermez; mağaza adımları `1.3.2` ile gelir.
+**Paketler.** Oyun bitince web paketi, Android hata ayıklama paketi (APK) ve iOS simülatör uygulaması, oynatma ekran görüntüleriyle birlikte çalışmanın klasörüne kopyalanır. Hat'taki satırda **Paketleri göster** o klasörü Finder'da açar. Mağaza paketleri ayrıca yapılır ve yalnız senin düğmenle gider (bkz. Mağaza).
+
+## Mağaza
+
+`1.3.3` ile Synesis bitmiş oyunu Google Play'in iç test kanalına ve App Store Connect'e (TestFlight) yükleyebilir. Yükleme yalnız senin **Yükle** düğmenle olur. Herkese açık yayın, fiyat ve mağaza incelemesi Synesis'te değil, mağazaların kendi ekranlarında, senin kararınla yapılır.
+
+**Mağaza paketi fazı.** Denetimden sonra oyun dördüncü faza geçer. Mağaza hazırlayıcı Türkçe ve İngilizce mağaza metinlerini (`magaza/tr.json`, `magaza/en.json`) ve oyunun kendi varlıklarıyla çizen bir vitrin sahnesi yazar (`src/sahneler/Vitrin.ts`). Fazın kapısında motor iki denetim yapar:
+
+- **magaza:** paket kimliğini (`io.github.fho41.<oyun>`, Ayarlar'daki önekle) ve sürümü yazar, mağaza görsellerini vitrin sahnesinden ve oyunun kendisinden çeker, metinlerin harf sınırlarına ve görsellerin boyutuna bakar. Geçince bunları tek bir commit'le oyuna yazar: "synesis: mağaza paketi 1.0.N". Sürüm her çalışmada bir kez artar.
+- **preflight:** Android paketini (AAB) sandbox'ta imzasız derler ve sandbox'ın dışında oyunun yükleme anahtarıyla imzalar. Ardından Google Play'in `preflight` denetimini koşturur ve imzasız iOS arşivini yapar. Paketler çalışmanın `magaza` klasörüne gider.
+
+Oyun yalnız iPhone içindir. Android'de hedef SDK 36'dır; daha eski bir oyun bu fazda 36'ya yükseltilir.
+
+**Mağaza kartı.** Paket hazır olunca oyun durur ve Hat'ta "Seni bekleyenler"e "Mağazaya yüklemeni bekliyor" diye düşer; aynı kart oyunun İzleme ekranında, mağaza kapısında da görünür. Kartın üstünde paket adı, sürümü ve şu cümle yazar: "Bu adım yalnız <paket> paketine dokunur; diğer uygulamaların etkilenmez." Kartta sırayla şunlar var:
+
+- **İlk kayıt:** her oyun için bir kez, mağazalarda elle yapılan altı madde (Play'de uygulamayı oluşturmak, anketler, ilk AAB'yi elle yüklemek; Apple'da paket kimliği ve profil, App Store Connect kaydı; anahtarların Drive'a şifreli kopyası). Yaptığın maddeyi işaretlersin; işaret geri alınmaz. Adım adım rehber: [ilk-magaza-kaydi.md](ilk-magaza-kaydi.md).
+- **Dene:** paketleri mağazaları değiştirmeden denetler. Play tarafında `preflight` koşar, sonra Play'de bir düzenleme açılıp hemen silinir: anahtarın o paketi açabildiği böyle görülür. iOS tarafında arşiv bu Mac'te imzalanıp IPA'ya çevrilir. Sonuç kartta "Deneme geçti" ya da "Deneme geçmedi" olarak, iki mağazanın satırıyla yazar.
+- **Yükle:** Dene aynı paket üzerinde geçmeden ve ilk kayıttaki her madde işaretlenmeden açılmaz. Basınca bir kutu açılır; paket adını elle yazarsın ve "Evet, yükle" ancak o zaman açılır. Play'e tek bir düzenleme gider: AAB, iki dilde metinler, görseller ve iç test kanalı. Bir adım düşerse düzenleme silinir ve Play'de hiçbir şey değişmez. iOS ancak Play'den sonra gider. İki mağazadan birinin anahtarı yoksa hiçbir şey gönderilmez. Bir yükleme 30 dakikayı bulabilir.
+- **Anahtarlar:** Play hizmet hesabı, App Store Connect anahtarı ve oyunun yükleme anahtarı için "kayıtlı" ya da "yok". İçerikleri hiç gösterilmez.
+- **Gizlilik ve destek sayfaları:** **Sayfaları yayımla** oyunun gizlilik ve destek sayfalarını `FHO41/oyunlar` deposuna gönderir (`https://fho41.github.io/oyunlar/<oyun>/`). Play gizlilik adresini ister.
+
+Yükleme geçince çalışma biter ve birleşir. Geçmezse kart "Yükleme olmadı" yazar, nedenini gösterir ve oyun beklemeye devam eder; düzeltip yeniden basabilirsin. Play'e zaten giden bir AAB ikinci basışta yeniden yüklenmez. Bir yapım bir kez yüklenir. Kartın ve günlüğün hiçbir metninde anahtar, anahtarın yolu, anahtar kimliği ya da yayıncı kimliği görünmez; yerlerinde ‹anahtar› yazar.
+
+**Anahtarlar.** Mağaza anahtarları `~/.synesis/anahtarlar` klasöründe durur (klasör 0700, dosyalar 0600). Ajanlar bu klasörü okuyamaz.
+
+- `play-hizmet.json`: Play Console'da yalnız Synesis oyunlarına yetkili hizmet hesabı.
+- `AuthKey_<kimlik>.p8`: App Store Connect'te "Synesis" adlı, App Manager yetkili API anahtarı.
+- `<oyun>.jks`: her oyunun yükleme anahtarı. Synesis onu oyunun ilk mağaza paketinde kendisi açar. Parolası Anahtar Zinciri'nde `synesis-oyun-<oyun>` adıyla durur. Anahtar hiçbir zaman değiştirilmez: Play yalnız ilk anahtarı tanır. Kaybolursa Drive'daki şifreli kopyadan geri konur.
+
+**Ayarlar, Mağaza.** Ayarlar'daki **Mağaza** bölümünde altı alan var: paket öneki (varsayılan `io.github.fho41`), Apple ekibi (varsayılan `6B2HW2UHY6`), App Store Connect anahtar kimliği ve yayıncı kimliği, destek e-postası (oyunların destek sayfasında herkese görünür) ve sayfa deposu (`FHO41/oyunlar`'ın bu Mac'teki kopyası). Boş bırakılan alan varsayılanına döner. App Store bilgileri her basışta okunur; değiştirdiğinde Synesis'i yeniden başlatman gerekmez. Bölüm anahtar dosyalarının yalnız var olup olmadığını gösterir.
 
 ## Güncelleme ve önceki sürüme dönme
 

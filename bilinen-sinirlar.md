@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.3` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 9 Aralık 2026.
 
@@ -94,9 +94,9 @@ Synesis `1.3.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Oyun yapımı
 
-**Mağaza adımları yok.** Synesis oyunu yapar, denetler ve paketler (web, Android hata ayıklama APK'sı, iOS simülatör uygulaması), ama imzalı paket, mağaza metinleri ve görselleri, mağaza kaydı ve gönderme `1.3.3` ile gelir. Hat'taki dördüncü parça (Mağaza) o zamana kadar "sonra" yazar. (1.3 §5.12, satır 1.3.1; H-144 A)
+**Eski oyunlar mağaza fazı olmadan biter.** `1.3.3`'ten önce başlamış bir oyun başladığı şablonla (`oyun-yapim` 1.0.0) biter; Mağaza paketi fazı yoktur ve Hat'taki satırı "Bitti; mağaza sonra" yazar. Yeni oyunlar `oyun-yapim` 1.1.0 ile açılır. (1.3.2 planı, Görev B6; H-148 B)
 
-**Dört oyun denetimi var, `preflight` yok.** `derleme`, `oyun-deneme`, `tasma` ve `lisans` (ve varlık listesinin `varliklar` denetimi) her denemede ve her faz sonunda çalışır; `varliklar` Yapım fazının sonundan başlayarak listedeki dosyaların oyunda olduğuna da bakar. Google Play'in `preflight` denetimi imzalı AAB'ye bakar; imzalı paket `1.3.3`'te olduğu için `preflight` de onunla gelir. (1.3.1 planı, şartnameden fark 2; H-135 A)
+**`preflight` yalnız mağaza kapısında.** `derleme`, `oyun-deneme`, `tasma` ve `lisans` (ve varlık listesinin `varliklar` denetimi) her denemede ve her faz sonunda çalışır; `varliklar` Yapım fazının sonundan başlayarak listedeki dosyaların oyunda olduğuna da bakar. Google Play'in `preflight` denetimi imzalı AAB'ye bakar; imzalı AAB yalnız Mağaza paketi fazının kapısında yapıldığı için `preflight` de yalnız orada çalışır. (1.3.2 planı, Görev B5; H-147 A)
 
 **Kenney kütüphanesi sabit 11 paket.** Üretim şefi CC0 görsel ve sesi yalnız uygulamayla gelen kütüphaneden alır; başka paket istersen yeni bir Synesis sürümü gerekir. Kütüphanede sprite sheet, vektör ve örnek resimler yok; 1-bit paketi yalnız karo sayfası olarak gelir. Docker kum havuzundaki bir oyun kütüphaneyi göremez (yazarın komutları kapta çalışır). kenney.nl otomatik indirmeyi reddettiği için Synesis oraya hiç gitmez. (1.3.1 planı, Görev 18; H-141 A)
 
@@ -106,6 +106,8 @@ Synesis `1.3.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Taşma denetimi Chrome'un yazı tipiyle ölçer.** Bölünmüş kelime denetimi oyunu görünmez Chrome'da açar ve satırları oradaki yazı tipiyle okur. Yalnız Android'in yazı tipinde bölünen bir kelime (APK'da "Soun/d on") görünmez. 1.3.1 ile açılmış oyunlar satırları ölçmez; onlarda bu denetim yalnız kutuya ve ekrana bakar. (1.3.2 planı, Görev A7)
 
+**Taşma denetimi oyunun söylediği kutuya bakar.** Denetim her yazıyı, oyunun `window.__olcum` ile bildirdiği kutuya göre ölçer; kutunun ekranda neyin içine çizildiğini göremez. Oyun bir yazıya kartından geniş bir kutu verirse yazı kutuya sığar ama karttan taşar; bunu yalnız inceleme yakalar. Denetim deneme dizisinin her `durum` ve `foto` adımındaki ekranı ve son ekranı ölçer; adımlar arasında geçilen ekranlara bakmaz. (1.3.3 B11 denemesi, bulgu 6; H-153 A)
+
 **Aynı anda tek oyun yapılır.** Bir oyun yapımda ya da denetimdeyken yeni seçim sırada bekler. Senden karar bekleyen (görsel harcaması, faz onayı) ya da duran bir oyun sırayı tutmaz; sıradaki oyun açılır. (1.3 §5.2)
 
 **Android ve iOS derlemesi yalnız faz sonunda.** Yerel derleme web derlemesinden uzun sürüyor (ölçüm: Android ilk derleme 56 sn, sonrakiler 5 sn; iOS simülatör 11 sn) ve ilk Android derlemesi yaklaşık 1 GB Gradle önbelleği indiriyor. Bu yüzden her denemeden sonra yalnız web derlemesi ve `cap sync` çalışır; Android ve iOS derlemesi her faz kapısında çalışır. Bir denemenin Android'i bozduğu, faz sonuna kadar görünmez. (1.3.1 planı, "My calls"; `docs/yayin/v131-arac-zinciri.md`)
@@ -113,6 +115,28 @@ Synesis `1.3.2` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Oyunlar klasörünü değiştirmek eski oyunları taşımaz.** Ayarlar'daki Oyunlar klasörü yalnız bundan sonra açılacak oyunların yeridir. Eski oyunlar eski yerinde kalır ve Synesis onları orada çalıştırmayı sürdürür. Araştırma deposu da taşınmaz: bir sonraki araştırma yeni klasörde yeni bir `arastirma` deposu açar; eski raporlar eski depoda kalır ve Fikirler ekranında açılmayı sürdürür. Bir oyunu taşımak istersen klasörü kendin taşır, projeyi Synesis'te yeniden eklersin. (1.3 §5.3)
 
 **Oyunun klasörü ev klasöründe olmalı.** Oyunlar klasörü ev klasörünün içinde, Synesis'in kendi klasörünün (`~/.synesis`) dışında olmalı; oraya giden bir kısayol da reddedilir. Dış diske oyun açılmaz. (1.3.1 planı, Görev 12)
+
+## Mağaza
+
+**Yalnız iç test kanalı ve TestFlight.** "Yükle" oyunu Google Play'in iç test kanalına ve App Store Connect'e gönderir. Kapalı ya da açık test, üretim, kademeli yayın, fiyat ve uygulama içi satış Synesis'te yok; onları Play Console'da ve App Store Connect'te kendin yaparsın. (1.3.2 planı, Global Constraints)
+
+**App Store'un mağaza metni ve görselleri yüklenmez.** Synesis iki dilde metni ve App Store boyutundaki ekran görüntülerini hazırlar (`magaza/`), ama App Store Connect'e yalnız paket gider; TestFlight için paket yeter. Herkese açık App Store yayınında metinleri ve görselleri App Store Connect'te elle koyarsın. Play'in metinleri ve görselleri ise yüklemeyle birlikte gider. (1.3.2 planı, tasarımdan sapma 6)
+
+**İlk kayıt her oyunda elle yapılır.** Play'de uygulamayı oluşturmak, anketler ve ilk AAB; Apple'da paket kimliği, profil ve App Store Connect kaydı; anahtarların Drive kopyası. Bu altı madde işaretlenmeden "Yükle" açılmaz. Rehber: `docs/yayin/ilk-magaza-kaydi.md`. (1.3.2 planı, Görev B7)
+
+**Yalnız iPhone.** Oyunlar iPad'i hedeflemez. iPad açık kalsaydı App Store Connect 13 inç iPad görüntüleri de isterdi. (1.3.2 planı, tasarımdan sapma 3)
+
+**İmzasız iOS arşivinin imzalanması henüz denenmedi.** Arşiv sandbox'ta imzasız yapılır; motor onu "Dene"de ve "Yükle"de `xcodebuild -exportArchive` ile, Synesis'in dağıtım sertifikası ve oyunun "Synesis <oyun>" profiliyle imzalar. Sertifika ve profil ilk kayıtta açılacağı için bu yol henüz ölçülmedi. Geçmezse yedek yol, motorun `App.app`'i `codesign` ile kendisinin imzalamasıdır. (`docs/yayin/v133-magaza-zinciri.md` §5)
+
+**Hiç yayımlanmamış uygulamada sürüm durumu.** "Yükle" iç test sürümünü "completed" olarak gönderir. Play, hiç yayımlanmamış bir uygulamada yalnız "draft" sürüm kabul edebilir; bu, ilk kayıtta gerçek hesapla ölçülür. (1.3.2 planı, Görev B7)
+
+**"Dene" ve "Yükle" sürerken Play Console'da o oyunu değiştirme.** Play bir uygulamada aynı anda tek açık düzenlemeye izin verir. "Dene" bir düzenleme açıp hemen siler; "Yükle" tek düzenlemede gönderir ve bir adım düşerse düzenlemeyi siler. (1.3.2 planı, Görev B7)
+
+**Bir yükleme en çok 30 dakika.** Daha uzun süren "Dene" ya da "Yükle" durur ve kart nedenini yazar. Play'e giden bir AAB ikinci basışta yeniden yüklenmez. (1.3.2 planı, Görev B7)
+
+**Mağaza görüntülerinde yan şeritler.** Play'in ekran görüntüleri 1080×1920'dir: oyun 360×640'ta açılır ve 3 katında çekilir. Oyun başka bir oranda çiziliyorsa (deneme oyunu 390×844) iki yanda siyah şerit kalır. İstersen Play Console'da o görüntüyü kendi görüntünle değiştirirsin. (1.3.3 B11 denemesi, bulgu 7; H-153 A)
+
+**Sayfalar için destek e-postası ve `FHO41/oyunlar` deposu gerekir.** "Sayfaları yayımla", Ayarlar'da destek e-postası yoksa çalışmaz. Gizlilik ve destek sayfaları `FHO41/oyunlar` deposuna gider; depo ilk mağaza kaydında senin sözünle açılır. (1.3.2 planı, Görev B8; H-143)
 
 ## Veri
 
