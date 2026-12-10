@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.4` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.5` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-9 Aralık 2026.
+10 Aralık 2026.
 
 ## Platform ve kurulum
 
