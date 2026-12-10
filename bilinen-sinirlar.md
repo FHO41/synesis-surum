@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.3` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.4` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 9 Aralık 2026.
 
@@ -133,8 +133,6 @@ Synesis `1.3.3` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **"Dene" ve "Yükle" sürerken Play Console'da o oyunu değiştirme.** Play bir uygulamada aynı anda tek açık düzenlemeye izin verir. "Dene" bir düzenleme açıp hemen siler; "Yükle" tek düzenlemede gönderir ve bir adım düşerse düzenlemeyi siler. (1.3.2 planı, Görev B7)
 
 **Bir yükleme en çok 30 dakika.** Daha uzun süren "Dene" ya da "Yükle" durur ve kart nedenini yazar. Play'e giden bir AAB ikinci basışta yeniden yüklenmez. (1.3.2 planı, Görev B7)
-
-**Mağaza görüntülerinde yan şeritler.** Play'in ekran görüntüleri 1080×1920'dir: oyun 360×640'ta açılır ve 3 katında çekilir. Oyun başka bir oranda çiziliyorsa (deneme oyunu 390×844) iki yanda siyah şerit kalır. İstersen Play Console'da o görüntüyü kendi görüntünle değiştirirsin. (1.3.3 B11 denemesi, bulgu 7; H-153 A)
 
 **Sayfalar için destek e-postası ve `FHO41/oyunlar` deposu gerekir.** "Sayfaları yayımla", Ayarlar'da destek e-postası yoksa çalışmaz. Gizlilik ve destek sayfaları `FHO41/oyunlar` deposuna gider; depo ilk mağaza kaydında senin sözünle açılır. (1.3.2 planı, Görev B8; H-143)
 

@@ -34,6 +34,10 @@ Apple Developer: **Certificates, Identifiers & Profiles › Certificates**.
 - Ekipte yer varsa Synesis için yeni bir **Apple Distribution** sertifikası açılır. İstek dosyası (CSR) bu Mac'in Anahtar Zinciri'nden yapılır; sertifika bu Mac'in Anahtar Zinciri'ne kurulur.
 - Ekibin sertifika sınırı doluysa var olan bir sertifikayı kullanmak senin kararın. Claude o an sorar.
 
+### Destek e-postası
+
+Synesis › Ayarlar › Mağaza › **Destek e-postası**: oyunların destek sayfasında herkese görünen adres (H-143). **Kaydet**'e bas. Adres yoksa "Sayfaları yayımla" bunu ister.
+
 ## Her oyun için altı madde
 
 Kartın sırasıyla. `<paket>` kartın en üstündeki paket adı, `<oyun>` oyunun kısa adıdır (örneğin `kelime-avi`).
