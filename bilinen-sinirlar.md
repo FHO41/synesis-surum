@@ -1,6 +1,6 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.5` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.6` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
 10 Aralık 2026.
 
@@ -13,6 +13,8 @@ Synesis `1.3.5` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Her güncelleme bütün paketi indirir.** Bir güncelleme yaklaşık 57 MB. Fark güncellemesi yok. Synesis yeni sürümü yalnız gösterir, kendiliğinden kurmaz; kurulum her zaman senin düğmen. (F11b §2)
 
 **Önceki sürüme dönüş, güncellemeden önce alınan kopyayla olur.** Veritabanını geri çeviren bir göç yok. Yeni sürüm şemayı değiştirdiyse "Önceki sürüme dön" veritabanını kurulum öncesi kopyaya çevirir. O arada açılan çalışmalar o zaman gider; panel onları dönmeden önce sayar. Şema değişmediyse veri olduğu gibi kalır. (F11b §2 ve 4.5)
+
+**Kopyası elle silinmiş bir sürüme dönüş düşer.** `1.3.6` güncelleme öncesi kopyaları sürüme göre saklar: son üç sürümün her birinden en yeni kopya kalır. Ama `~/.synesis/yedek/`'ten bir `guncelleme-` kopyasını elle silersen panel o sürüme dönüşü yine "şema değişmedi" diye sunar, ve şema değiştiyse dönüş düşer. Bu kopyaları elle silme. (Denetim D26, `1.3.6`)
 
 ## Modeller ve bağlantılar
 
@@ -35,6 +37,8 @@ Synesis `1.3.5` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Bir çalışma başladığı ekiple kalır.** Kurulu ya da ekibi çalışma başladıktan sonra değiştirirsen o çalışma eski ekiple sürer. Bir koltuğun bağlantısı koptuysa (örneğin OpenAI oturumu kapandıysa) planı Reddet ya da çalışmayı iptal et, ekibi düzelt, yeni bir çalışma başlat. (Makine provası, 4 Aralık 2026; B-19, `0.13.3`)
 
 **Kurulun ve denetçilerin canlı akışı yok.** Onların çıktısı iş bitince görünür; canlı akış yalnız yazarda. (F7.5 §2, sapma 2)
+
+**Aynı anda başlayan ücretli yazar işleri bütçeyi aşabilir.** Kurul ve denetçi çağrıları bütçeyi sırayla ayırır (`1.3.6`), yazar işleri henüz ayırmaz: seçici bütçeye işi seçerken bakar, harcama sayacı işi başlatırken açılır. Arada aynı çalışmada birden çok ücretli yazar işi başlarsa birinin harcaması öbürünün denetiminde henüz sayılmamış olur. (Denetim D18, `1.3.6`)
 
 ## Kod ekranı
 
@@ -143,6 +147,8 @@ Synesis `1.3.5` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Kaldırılan projenin görev metinleri olay günlüğünde kalır.** Projeyi kaldırınca çalışma klasörleri, çalışma ağaçları, ekip, beceri izinleri ve ölçüm vakaları silinir; olay günlüğü yalnız eklenir ve silinemez, bu yüzden çalışmaların istek metinleri ve kararlar olayların içinde durur. Kayıtlar ekranı bu olayları "kaldırılmış proje: <ad>" etiketiyle gösterir. Kaldırmadan önce alınan yedek Yedekler'de durur. (1.1 §5.5, S-19; H-116)
 
 **Dışa aktarılanı geri yükleyen bir düğme yok.** Zip'teki `synesis.db`, yedeklerle aynı biçimde. Onu `~/.synesis/yedek/`'e koyup Ayarlar › Yedekler'de "Bu yedeğe dön"le açabilirsin. (F12b §2)
+
+**`1.3.6`'dan önce alınan tek proje dışa aktarması geri yüklenmeyebilir.** O zip'teki veritabanında başka projelere işaret eden sahipsiz satırlar kalmış olabilir. Yabancı anahtar denetimi yapan bir göç böyle bir kopyada durur. `1.3.6` ve sonrasında alınan tek proje dışa aktarması bu satırları bırakmaz; bütün veritabanının dışa aktarması ve otomatik yedekler bundan etkilenmez. (Denetim D22, `1.3.6`)
 
 **İlk dışa aktarmada ya da ilk hata raporunda macOS İndirilenler izni ister (B-17).** "Synesis, İndirilenler klasörünüzdeki dosyalara erişmek istiyor" sorusuna İzin Ver de. Reddedersen dışa aktarma "İndirilenler'e yazılamadı" diye kırmızı biter. İzni sonradan Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler'den açabilirsin. Soru cevaplanana kadar dışa aktarma "yazılıyor"da bekler; "Vazgeç" de ancak soru cevaplanınca sonuçlanır. Hata raporu da İndirilenler'e yazar (`synesis-hata-‹tarih›.zip`); izin ikisi için aynıdır. Synesis İndirilenler'e yalnız dışa aktarma ve hata raporu yazarken dokunur, açılırken hiç dokunmaz. (F12b 5.2; B-17, `0.13.1`)
 
