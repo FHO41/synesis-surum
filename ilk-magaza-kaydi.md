@@ -18,7 +18,7 @@ Synesis kendi anahtarlarını kullanır; başka uygulamalarının anahtarları k
 4. Play Console: **Users and permissions › Invite new users**. E-posta: hizmet hesabının adresi.
    - **Account permissions** sekmesinde hiçbir izni açma.
    - **App permissions › Add app**: yalnız Synesis oyunlarını seç. Diğer uygulamaların listede seçilmez. Her yeni oyunda bu listeye o oyun eklenir (madde 1).
-   - Oyunun izinleri: **Release apps to testing tracks** ve **Manage store presence**. Başka izin gerekmez.
+   - Oyunun izinleri: **Release apps to testing tracks**, **Manage store presence** ve **Taslak uygulamaları düzenleme ve silme** (Türkçe arayüzdeki adı). Play mağaza izniyle politika beyanı iznini kendisi açar. Uygulama Play'de taslakken mağaza metni ve görselleri üçüncü izni ister; o izin yoksa Yükle `edits validate`'te "Error 403" ile düşer, iç test kanalı adımı ise geçer (D41). Başka izin gerekmez.
 
 ### App Store Connect API anahtarı
 
@@ -33,6 +33,16 @@ Apple Developer: **Certificates, Identifiers & Profiles › Certificates**.
 
 - Ekipte yer varsa Synesis için yeni bir **Apple Distribution** sertifikası açılır. İstek dosyası (CSR) bu Mac'in Anahtar Zinciri'nden yapılır; sertifika bu Mac'in Anahtar Zinciri'ne kurulur.
 - Ekibin sertifika sınırı doluysa var olan bir sertifikayı kullanmak senin kararın. Claude o an sorar.
+
+### Oyun sayfaları deposu
+
+Oyunların gizlilik ve destek sayfaları GitHub Pages'te, `https://fho41.github.io/oyunlar/<oyun>/` altında durur (D39).
+
+1. GitHub'da `FHO41/oyunlar` deposunu **herkese açık** aç.
+2. Deponun **Settings › Pages** bölümü: **Deploy from a branch**, dal `main`, klasör `/` (kök).
+3. Depoyu bu Mac'te `~/Oyunlar/.sayfalar` klasörüne kopyala (`git clone`). Ayarlar › Mağaza'daki sayfa deposu alanı boşsa Synesis bu yeri kullanır.
+
+Kartın **Sayfaları yayımla** düğmesi oyunun sayfalarını bu kopyaya yazar ve GitHub'a gönderir. Depo yoksa düğme hata verir ve Play'in gizlilik adresi girilemez.
 
 ### Destek e-postası
 
@@ -73,7 +83,7 @@ Sonraki **Yükle**, Play'de bu sürüm kodu varsa AAB'yi yeniden yüklemez; yaln
 
 1. **Identifiers › + › App IDs › App**. Açıklama: `Synesis <oyun>`. Bundle ID: **Explicit**, `<paket>`. Ek yetenek açma.
 2. **Profiles › + › Distribution › App Store Connect**. App ID: `<paket>`. Sertifika: Synesis'in Apple Distribution sertifikası.
-3. Profil adı tam olarak `Synesis <oyun>` olmalı. Synesis imzalarken bu adı arar ve profili `xcodebuild -allowProvisioningUpdates` ile kendisi indirir.
+3. Profil adı tam olarak `Synesis <oyun>` olmalı. Synesis 1.3.7'den beri Dene ve Yükle'de imzalamadan önce bu adlı etkin profili App Store Connect'ten indirir ve Xcode'un profil klasörüne kurar (D40). Profili elle indirmek gerekmez; profil yoksa kart "profil yok" der.
 
 ### 5. App Store Connect'te uygulama kaydını aç
 
