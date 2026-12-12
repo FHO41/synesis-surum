@@ -2,6 +2,8 @@
 
 Synesis 1.3.3. Her oyun için bir kez, mağaza kartındaki "İlk kayıt" listesinin altı maddesi. Kart bu altı madde işaretlenmeden **Yükle**'yi açmaz. Bir de en başta, bütün oyunlar için bir kez açılan Synesis anahtarları var.
 
+Synesis 1.3.8'den beri: ilk kayda başlamadan önce kartta **Android'de oyna**'ya bas ve oyunu oyna. Oyun mağazaya değmiyorsa ilk kaydı hiç yapma; değiyorsa **Oynadım, mağazaya değer**'e bas. Kart bu onay olmadan da **Yükle**'yi açmaz. İlk kaydın 3. maddesinde ilk AAB'yi Play'e elle yüklediğin için oynamak o maddeden önce gelir.
+
 Bu adımlar Play Console'da, Apple Developer'da ve App Store Connect'te elle yapılır. Synesis bu ekranlara girmez. Her ekranda paket adını oku: Synesis yalnız kendi oyunlarının paketlerine (`io.github.fho41.<oyun>`) dokunur. Hesaptaki diğer uygulamalarına hiçbir adım dokunmaz.
 
 Ekran adları konsolların İngilizce adlarıdır. Konsol Türkçe açıksa aynı yerin çevirisini seç.

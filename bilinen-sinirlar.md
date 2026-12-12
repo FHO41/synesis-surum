@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.6` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.3.8` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-10 Aralık 2026.
+12 Aralık 2026.
 
 ## Platform ve kurulum
 
@@ -116,6 +116,12 @@ Synesis `1.3.6` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Android ve iOS derlemesi yalnız faz sonunda.** Yerel derleme web derlemesinden uzun sürüyor (ölçüm: Android ilk derleme 56 sn, sonrakiler 5 sn; iOS simülatör 11 sn) ve ilk Android derlemesi yaklaşık 1 GB Gradle önbelleği indiriyor. Bu yüzden her denemeden sonra yalnız web derlemesi ve `cap sync` çalışır; Android ve iOS derlemesi her faz kapısında çalışır. Bir denemenin Android'i bozduğu, faz sonuna kadar görünmez. (1.3.1 planı, "My calls"; `docs/yayin/v131-arac-zinciri.md`)
 
+**Açılış denetimi için Android emülatörü, bir Android sistem imajı ve Xcode'un iOS simülatörü gerekir.** `derleme` denetimi her oyunu faz sonunda iPhone simülatöründe ve Android emülatöründe açar (`1.3.8`). Android Studio'nun emülatörü, `system-images` altında bir arm64 imajı ya da Xcode'da bir iOS çalışma zamanı yoksa denetim düşer ve neyin eksik olduğunu yazar; sessizce geçmez. Emülatörün ilk açılışı 1-3 dakika sürer. Synesis kendi simülatörlerini ve emülatörünü kendi klasöründe (`~/.synesis/cache/sim`, `~/.synesis/cache/avd`) açar; seninkilere dokunmaz. (1.3.8 planı, Görev 2)
+
+**iPhone simülatörü kum havuzunun dışında çalışır.** Simülatördeki uygulama Mac'te koruma alanı olmadan koşar. Bu yüzden Synesis oyunu açmadan önce oyunun iOS kodunu (`ios/` altındaki Swift ve C dosyaları, `Package.swift`'in paket satırları) şablonunkiyle karşılaştırır; fark varsa açmaz ve denetim düşer. Oyunun kendi kodu `src/` altında kalır. Simülatöre kurulan kopyada oyunun sayfası sıkı bir içerik güvenliği kuralıyla (CSP) açılır: ağ çağrısı, form ve gömülü sayfa kapalı. Kalan risk: oyun bir bağlantıya giderek (sayfa değiştirme) dışarıya bir istek atabilir. Android emülatörünün ağı ise oyun kurulmadan kapatılır ve kapalı olduğu denetlenir. (1.3.8 planı, Global Constraints)
+
+**`1.3.8`'den önce yapılan oyunlar iPhone'da açılmaz.** Eski şablonun iOS kodu sahne düzenini (UIScene) kullanmıyor; iOS 27 SDK'sıyla derlenince uygulama açılır açılmaz kapanır. Böyle bir oyun yeniden paketlenirse açılış denetimi "açılışta kapandı" der ve oyun mağaza adımına geçmez. Synesis eski oyunun iOS dosyalarını kendiliğinden yenilemez. (1.3.8 planı, Görev 1)
+
 **Oyunlar klasörünü değiştirmek eski oyunları taşımaz.** Ayarlar'daki Oyunlar klasörü yalnız bundan sonra açılacak oyunların yeridir. Eski oyunlar eski yerinde kalır ve Synesis onları orada çalıştırmayı sürdürür. Araştırma deposu da taşınmaz: bir sonraki araştırma yeni klasörde yeni bir `arastirma` deposu açar; eski raporlar eski depoda kalır ve Fikirler ekranında açılmayı sürdürür. Bir oyunu taşımak istersen klasörü kendin taşır, projeyi Synesis'te yeniden eklersin. (1.3 §5.3)
 
 **Oyunun klasörü ev klasöründe olmalı.** Oyunlar klasörü ev klasörünün içinde, Synesis'in kendi klasörünün (`~/.synesis`) dışında olmalı; oraya giden bir kısayol da reddedilir. Dış diske oyun açılmaz. (1.3.1 planı, Görev 12)
@@ -125,6 +131,8 @@ Synesis `1.3.6` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 **Yalnız iç test kanalı ve TestFlight.** "Yükle" oyunu Google Play'in iç test kanalına ve App Store Connect'e gönderir. Kapalı ya da açık test, üretim, kademeli yayın, fiyat ve uygulama içi satış Synesis'te yok; onları Play Console'da ve App Store Connect'te kendin yaparsın. (1.3.2 planı, Global Constraints)
 
 **App Store'un mağaza metni ve görselleri yüklenmez.** Synesis iki dilde metni ve App Store boyutundaki ekran görüntülerini hazırlar (`magaza/`), ama App Store Connect'e yalnız paket gider; TestFlight için paket yeter. Herkese açık App Store yayınında metinleri ve görselleri App Store Connect'te elle koyarsın. Play'in metinleri ve görselleri ise yüklemeyle birlikte gider. (1.3.2 planı, tasarımdan sapma 6)
+
+**Yüklemeden önce oyunu sen oynarsın; yalnız Android'de.** Mağaza kartı oyunu Android emülatörü penceresinde açar ("Android'de oyna"); "Oynadım, mağazaya değer" basılmadan Yükle açılmaz ve yeni bir yapım onayı sıfırlar. iPhone'da oynatılmaz: simülatör kum havuzunun dışında çalıştığı için Synesis onu yalnız denetim için, birkaç saniye açar; iPhone'dan kartta yalnız açılış görüntüsü var. Emülatörün dili İngilizce, oyun da İngilizce açılır; Türkçe metinler oyun denemesinde ayrıca denetlenir. Pencereyi kapatınca emülatör kapanır. (1.3.8 planı, Görev 3)
 
 **İlk kayıt her oyunda elle yapılır.** Play'de uygulamayı oluşturmak, anketler ve ilk AAB; Apple'da paket kimliği, profil ve App Store Connect kaydı; anahtarların Drive kopyası. Bu altı madde işaretlenmeden "Yükle" açılmaz. Rehber: `docs/yayin/ilk-magaza-kaydi.md`. (1.3.2 planı, Görev B7)
 
