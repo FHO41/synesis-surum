@@ -25,7 +25,7 @@ Synesis, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. Bi
 
 ## İlk açılış
 
-Synesis iki parçadan oluşur: pencere (panel) ve arka planda çalışan motor. Pencere açılınca motoru kendisi başlatır. Pencereyi kapatmak motoru durdurmaz; çalışmaların sürer. Motoru da durdurmak için menü çubuğunda Synesis › "Motoru Durdur ve Çık".
+Synesis iki parçadan oluşur: pencere (panel) ve arka planda çalışan motor. Pencere açılınca motoru kendisi başlatır. Pencereyi kapatmak pencereyi gizler; çalışmaların sürer. Menü çubuğunda Synesis'in S simgesi durur: menüsünün ilk satırı kaç çalışmanın sürdüğünü ve kaçının senden karar beklediğini yazar (10 saniyede bir yenilenir). Pencereyi simgenin menüsündeki **Synesis'i Aç** ya da Dock'taki simge geri getirir. **Synesis'ten Çık** (ya da ⌘Q) yalnız pencereyi kapatır, motor çalışmayı sürdürür. Motoru da durdurmak için **Motoru Durdur ve Çık**.
 
 Synesis'in bütün verisi senin bilgisayarında, `~/.synesis` klasöründe durur (ayrıntı: Verinin yeri).
 
@@ -96,6 +96,17 @@ Kodu Claude yerine OpenAI'ın Codex'i de yazabilir (`1.1.0`). ChatGPT üyeliğin
 3. **Ekip** › **Ana geliştirici** › **Bağlantı**'da OpenAI'ı ve modeli seç, kaydet.
 
 Codex'in okuduğu, çalıştırdığı ve değiştirdiği her şey İzleme'de Claude'unkiyle aynı biçimde görünür. Bir sınır var: Beceriler'den eklediğin, `Write` ya da `Edit` için yazılmış kancalar Codex yazarda çalışmaz, çünkü Codex dosyaları tek bir yamayla yazar ve kanca dosya yolunu alamaz. Beceriler ekranı bu satırlarda "Codex yazarda çalışmaz" yazar. `Bash` kancaları ve araçsız olaylar (`Stop`, `SessionStart`) çalışır.
+
+## Rol sınırları ve kalite görevleri
+
+**Ekip** ekranında her rol kartının bir **Görev sınırları** bölümü var (`1.4.0`): **Dakika**, **Token**, **Çağrı**, ücretli bir bağlantıda da **Dolar**. Sınır o rolün her görevdeki işi için geçerli; boş alan "sınırsız". Şeflerin sınırı yok. Süre en çok 240 dakika; dolar çalışma bütçesini geçemez.
+
+Bir iş sınırına gelince durur. Görev ve çalışma bekler; İzleme'de bir kart hangi rolün hangi sınıra takıldığını, sınırı ve kullanılanı yazar. **Bu çalışma için sınırı kaldır** o görevi bu çalışmada sınırsız sürdürür; ekipteki sınır değişmez, sonraki çalışmalar yine sınırla başlar. **Durdur** çalışmayı bitirir. Claude, Kimi ve DeepSeek bağlantılarında token ve çağrı sınırı iş sürerken keser; Codex ve Gemini'de iş bitince denetlenir (Bilinen sınırlar).
+
+Yazan rollerin kartında iki anahtar daha var:
+
+- **Test yazmak zorunlu:** değişikliğinde bir test dosyası olmayan deneme kalır; sonraki deneme nedenini okur. Raporda bu denetim "Test zorunluluğu" satırıdır.
+- **Bağımsız denetçi zorunlu:** bütün denetçiler bu rolün modelindeyse ekip kaydedilmez; en az bir denetçi başka bir modelde olmalı.
 
 ## Ajanlar ve araştırma hattı
 

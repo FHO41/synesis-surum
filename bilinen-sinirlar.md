@@ -1,8 +1,8 @@
 # Synesis'in bilinen sınırları
 
-Synesis `1.3.8` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-12 Aralık 2026.
+14 Aralık 2026.
 
 ## Platform ve kurulum
 
@@ -36,9 +36,11 @@ Synesis `1.3.8` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Bir çalışma başladığı ekiple kalır.** Kurulu ya da ekibi çalışma başladıktan sonra değiştirirsen o çalışma eski ekiple sürer. Bir koltuğun bağlantısı koptuysa (örneğin OpenAI oturumu kapandıysa) planı Reddet ya da çalışmayı iptal et, ekibi düzelt, yeni bir çalışma başlat. (Makine provası, 4 Aralık 2026; B-19, `0.13.3`)
 
-**Kurulun ve denetçilerin canlı akışı yok.** Onların çıktısı iş bitince görünür; canlı akış yalnız yazarda. (F7.5 §2, sapma 2)
+**Token ve çağrı sınırı işin ortasında yalnız Claude köprüsünde keser.** Rol kartındaki görev sınırları Claude, Kimi ve DeepSeek bağlantılarında iş sürerken sayılır ve sınıra gelince iş durur. Codex ve Gemini kullanımı iş sürerken bildirmez; onların token ve çağrı sınırı iş bitince denetlenir. Bir iş sınırı bir kez geçebilir; görev o zaman durur ve o işin yaptığı değişiklik alınmaz. Süre sınırı her sağlayıcıda iş sürerken keser. (1.4.0 planı, S1)
 
-**Aynı anda başlayan ücretli yazar işleri bütçeyi aşabilir.** Kurul ve denetçi çağrıları bütçeyi sırayla ayırır (`1.3.6`), yazar işleri henüz ayırmaz: seçici bütçeye işi seçerken bakar, harcama sayacı işi başlatırken açılır. Arada aynı çalışmada birden çok ücretli yazar işi başlarsa birinin harcaması öbürünün denetiminde henüz sayılmamış olur. (Denetim D18, `1.3.6`)
+**Rol başına "denetim gerekli" anahtarı yok.** Denetçi bir rolün görevini değil, çalışmanın bütün farkını inceler; denetimi kapatmak kanıt kuralını zayıflatırdı. Rol kartında "Test yazmak zorunlu" ve "Bağımsız denetçi zorunlu" var; denetim her çalışmada açık. (1.4.0 planı, S4)
+
+**Kurulun ve denetçilerin canlı akışı yok.** Onların çıktısı iş bitince görünür; canlı akış yalnız yazarda. (F7.5 §2, sapma 2)
 
 ## Kod ekranı
 
@@ -138,10 +140,6 @@ Synesis `1.3.8` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Yalnız iPhone.** Oyunlar iPad'i hedeflemez. iPad açık kalsaydı App Store Connect 13 inç iPad görüntüleri de isterdi. (1.3.2 planı, tasarımdan sapma 3)
 
-**İmzasız iOS arşivinin imzalanması henüz denenmedi.** Arşiv sandbox'ta imzasız yapılır; motor onu "Dene"de ve "Yükle"de `xcodebuild -exportArchive` ile, Synesis'in dağıtım sertifikası ve oyunun "Synesis <oyun>" profiliyle imzalar. Sertifika ve profil ilk kayıtta açılacağı için bu yol henüz ölçülmedi. Geçmezse yedek yol, motorun `App.app`'i `codesign` ile kendisinin imzalamasıdır. (`docs/yayin/v133-magaza-zinciri.md` §5)
-
-**Hiç yayımlanmamış uygulamada sürüm durumu.** "Yükle" iç test sürümünü "completed" olarak gönderir. Play, hiç yayımlanmamış bir uygulamada yalnız "draft" sürüm kabul edebilir; bu, ilk kayıtta gerçek hesapla ölçülür. (1.3.2 planı, Görev B7)
-
 **"Dene" ve "Yükle" sürerken Play Console'da o oyunu değiştirme.** Play bir uygulamada aynı anda tek açık düzenlemeye izin verir. "Dene" bir düzenleme açıp hemen siler; "Yükle" tek düzenlemede gönderir ve bir adım düşerse düzenlemeyi siler. (1.3.2 planı, Görev B7)
 
 **Bir yükleme en çok 30 dakika.** Daha uzun süren "Dene" ya da "Yükle" durur ve kart nedenini yazar. Play'e giden bir AAB ikinci basışta yeniden yüklenmez. (1.3.2 planı, Görev B7)
@@ -167,6 +165,12 @@ Synesis `1.3.8` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 ## Yük
 
 **Beş eşzamanlı çalışmadan fazlası ölçülmedi.** Yük testi senaryolu bir sağlayıcıyla, gerçek model süreleri olmadan koştu. Ölçülenler: 5 çalışma aynı anda; 60 saniyede 50.000 olay; 1,1 MB'lık bir inceleme farkı; 4 MB'lık bir günlük. En yüksek bellek 56 MB oldu; bütün hedefler tuttu. Daha fazla eşzamanlı çalışma sağlayıcının hız sınırına ve Mac'in çekirdek sayısına bağlı; denenmedi. (F12a 5.5; `docs/olcum/yuk-2026-12-02.md`)
+
+## Motorun API'si
+
+**OpenAPI belgesi yanıtları tiplemez.** `docs/api/openapi.json` istek gövdelerini, yol ve sorgu parametrelerini, jetonu, hata sözleşmesini, `Idempotency-Key`'i ve 429 yanıtını tipler; yanıt gövdeleri şimdilik "herhangi bir JSON" diye geçer. (1.4.0 planı, S2)
+
+**Motor saniyede 30 istekle sınırlı.** Bir anda 120 istek geçer, sonra saniyede 30. Fazlası `429 rate_limited` ve `Retry-After: 1` alır; panel bunu "Panel çok sık istek gönderdi" diye yazar. Olay akışları ve panelin dosyaları sayılmaz. Paneli ve uygulamayı bu sınır etkilemez; sınır kendi betiğinle motoru döngüde çağırırsan devreye girer. (1.4.0 planı, S5)
 
 ## Belge
 
