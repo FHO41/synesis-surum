@@ -1,10 +1,10 @@
 # Synesis kullanım kılavuzu
 
-8 Aralık 2026, Synesis `1.3.1`. Ekran görüntüleri panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+14 Aralık 2026, Synesis `1.4.1`. Ekran görüntüleri 8 Aralık'ta, 1.3.1'de panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
 ## Synesis nedir
 
-Synesis, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. Bir Git deposuna bir istek yazarsın ("ödeme sayfasına iade bağlantısı ekle" gibi). Birkaç yapay zekâ modeli bir kurul olarak isteği bir plana döker; sen planı onaylarsın. Sonra bir model kodu yazar, Synesis projenin testlerini ve kontrollerini koşar, başka bir model kodu inceler. Sonunda değişikliği görüp ana dala birleştirip birleştirmeyeceğine sen karar verirsin. Synesis hiçbir şeyi uzak depoya göndermez, hiçbir şeyi yayına almaz.
+Synesis, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. Bir Git deposuna bir istek yazarsın ("ödeme sayfasına iade bağlantısı ekle" gibi). Birkaç yapay zekâ modeli bir kurul olarak isteği bir plana döker; sen planı onaylarsın. Sonra bir model kodu yazar, Synesis projenin testlerini ve kontrollerini koşar, başka bir model kodu inceler. Sonunda değişikliği görüp ana dala birleştirip birleştirmeyeceğine sen karar verirsin. Bir çalışma hiçbir şeyi uzak depoya göndermez ve yayına almaz. Yalnız iki düğme dışarıya bir şey gönderir, ikisi de mağaza kartında ve senin basmanla: **Yükle** oyunu Play'in iç test kanalına ve TestFlight'a, **Sayfaları yayımla** gizlilik ve destek sayfalarını `FHO41/oyunlar` deposuna gönderir.
 
 ![Ana sayfa: bekleyen kararlar, süren çalışmalar, Şef Kurulu ve motorun durumu](goruntu/ana-sayfa.webp)
 
@@ -44,7 +44,7 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 **Projeler** › **Proje ekle** altı adımlık bir sihirbaz açar:
 
 1. **Depo:** bilgisayarındaki bir Git deposunun klasörü. Yolu yaz ya da **Gözat** ile seç, sonra **Depoyu ekle**. Klasör en az bir commit'i olan bir Git deposu olmalı. Yeni bir depo açıyorsan Terminal'de: `git init`, bir dosya ekle, `git add .`, `git commit -m ilk`. Git "Please tell me who you are" derse yazdığı iki `git config` komutunu çalıştır ve commit'i yinele.
-2. **Kurul:** planı kaç şef yazsın. Solo tek şef; Pair (önerilen) iki şef, planları ayrı yazıp birbirini eleştirir; Triad üç şef.
+2. **Kurul:** planı kaç şef yazsın. Solo tek şef; Pair (önerilen) iki şef, planları ayrı yazıp birbirini eleştirir. Triad (üç şef) bu adımda henüz seçilmez ("İkinci tur" yazar); proje eklendikten sonra Şef Kurulu ekranından seçilir.
 3. **Ekip:** kodu yazan model (yazar) ve farkı bağımsız inceleyen model (denetçi). Varsayılanlar hazır gelir. Yalnız Claude bağlıysa kurul ve ekip yalnız Claude modellerinden kurulur; OpenAI'ı sonradan bağlarsan GPT'yi Şef Kurulu ve Ekip ekranlarından eklersin.
 4. **Otonomi ve politika:** "Plan onayı, sonra otomatik" (planı sen onaylarsın, sonra Synesis yazar ve sınar), "Kritik kararlarda sor" ya da "Her fazda onay". Burada korumalı yolları da yazarsın (örneğin `migrations/**`): bu yollara dokunacak bir görev yazmadan önce senden onay ister.
 5. **Kontroller:** projenin test, tip denetimi ve lint komutları.
@@ -193,7 +193,7 @@ Oyun yalnız iPhone içindir. Android'de hedef SDK 36'dır; daha eski bir oyun b
 
 - **İlk kayıt:** her oyun için bir kez, mağazalarda elle yapılan altı madde (Play'de uygulamayı oluşturmak, anketler, ilk AAB'yi elle yüklemek; Apple'da paket kimliği ve profil, App Store Connect kaydı; anahtarların Drive'a şifreli kopyası). Yaptığın maddeyi işaretlersin; işaret geri alınmaz. Adım adım rehber: [ilk-magaza-kaydi.md](ilk-magaza-kaydi.md).
 - **Dene:** paketleri mağazaları değiştirmeden denetler. Play tarafında `preflight` koşar, sonra Play'de bir düzenleme açılıp hemen silinir: anahtarın o paketi açabildiği böyle görülür. iOS tarafında arşiv bu Mac'te imzalanıp IPA'ya çevrilir. Sonuç kartta "Deneme geçti" ya da "Deneme geçmedi" olarak, iki mağazanın satırıyla yazar.
-- **Yükle:** Dene aynı paket üzerinde geçmeden ve ilk kayıttaki her madde işaretlenmeden açılmaz. Basınca bir kutu açılır; paket adını elle yazarsın ve "Evet, yükle" ancak o zaman açılır. Play'e tek bir düzenleme gider: AAB, iki dilde metinler, görseller ve iç test kanalı. Bir adım düşerse düzenleme silinir ve Play'de hiçbir şey değişmez. iOS ancak Play'den sonra gider. İki mağazadan birinin anahtarı yoksa hiçbir şey gönderilmez. Bir yükleme 30 dakikayı bulabilir.
+- **Yükle:** Dene aynı paket üzerinde geçmeden, ilk kayıttaki her madde işaretlenmeden ve sen oyunu Android emülatöründe oynayıp **Oynadım, mağazaya değer** demeden açılmaz; yeni bir yapım bu onayı sıfırlar. Basınca bir kutu açılır; paket adını elle yazarsın ve "Evet, yükle" ancak o zaman açılır. Play'e tek bir düzenleme gider: AAB, iki dilde metinler, görseller ve iç test kanalı. Bir adım düşerse düzenleme silinir ve Play'de hiçbir şey değişmez. iOS ancak Play'den sonra gider. İki mağazadan birinin anahtarı yoksa hiçbir şey gönderilmez. Bir yükleme 30 dakikayı bulabilir.
 - **Anahtarlar:** Play hizmet hesabı, App Store Connect anahtarı ve oyunun yükleme anahtarı için "kayıtlı" ya da "yok". İçerikleri hiç gösterilmez.
 - **Gizlilik ve destek sayfaları:** **Sayfaları yayımla** oyunun gizlilik ve destek sayfalarını `FHO41/oyunlar` deposuna gönderir (`https://fho41.github.io/oyunlar/<oyun>/`). Play gizlilik adresini ister.
 

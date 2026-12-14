@@ -8,6 +8,8 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Yalnız macOS.** Windows ve Linux sürümü yok. Synesis'in kum havuzu, Anahtar Zinciri ve kurulum paketi macOS'a göre yazıldı. Başka bir sistemde Synesis'i şimdilik çalıştıramazsın. (F11b §2, H-74; F12a §2)
 
+**Panel yalnız koyu temada.** Mac açık temada olsa da panel koyu açılır; Ayarlar'daki "Açık" seçeneği "İkinci tur" diye kapalı. Açık tema ikinci tura kaldı (G1-b: B, 23 Kasım). (GPT testi G-15)
+
 **Mac App Store'da yok.** Synesis'i `FHO41/synesis-surum`'daki DMG ile `~/Applications`'a kurarsın. Synesis sağlayıcıların komut satırı araçlarını çalıştırıyor ve kendi klasörü dışında dosya yazıyor; App Store'un kum havuzu buna izin vermiyor. (F11b §2)
 
 **Her güncelleme bütün paketi indirir.** Bir güncelleme yaklaşık 57 MB. Fark güncellemesi yok. Synesis yeni sürümü yalnız gösterir, kendiliğinden kurmaz; kurulum her zaman senin düğmen. (F11b §2)
@@ -28,7 +30,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Çalışmalar
 
-**Synesis push etmez ve yayına almaz.** Bir çalışmanın sonu, senin onayınla yerel ana dala birleştirmedir. Uzak depoya gönderme ve yayın senin kendi sürecin. (F6 §2; F8a §2)
+**Bir çalışma push etmez ve yayına almaz.** Bir çalışmanın sonu, senin onayınla yerel ana dala birleştirmedir. Uzak depoya gönderme ve yayın senin kendi sürecin. İki istisna çalışmanın dışında, mağaza kartında ve yalnız senin basmanla: **Yükle** (Play iç test kanalı ve TestFlight) ve **Sayfaları yayımla** (`FHO41/oyunlar`). (F6 §2; F8a §2; 1.3.2 ve 1.3.3 planları)
 
 **Birleştirmede çakışma çözülmez.** Hedef dal çalışmanın başlangıcından sonra aynı satırlarda değiştiyse birleştirme "çakışma" diye durur ve dosyaları sayar. Çakışmayı depoda kendin çözersin. (F8a §2, H-32.3)
 
@@ -46,7 +48,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Geçmiş adım adım geri sarılmaz.** Kod ekranı dosyanın şimdiki hâlini ve çalışmanın başladığı commit'e göre farkını gösterir. Yazarın bir dosyayı hangi sırayla değiştirdiğini adım adım geri saramazsın: motor her yazma adımında dosyanın kopyasını tutmuyor. Adımların sırası Adımlar bölmesinde ve İzleme'de durur. (1.2 §2)
 
-**1 MiB üstü dosyada yalnız ilk 2000 satır gösterilir.** Ekran dosyanın kısaltıldığını yazar. İkili dosyalar (görüntü, arşiv gibi) gösterilmez, yalnız boyutları yazar. Dosyanın tamamını görmek için çalışmayı birleştirip kendi düzenleyicinde açarsın. (1.2 §5.1, 8.1 madde 4)
+**1 MiB üstü dosyada yalnız ilk 1 MiB gösterilir, en çok 2000 satır.** Tek satırlık büyük bir dosyada bu, satırın ilk 1 MiB'ıdır. Ekran dosyanın kısaltıldığını yazar. İkili dosyalar (görüntü, arşiv gibi) gösterilmez, yalnız boyutları yazar. Dosyanın tamamını görmek için çalışmayı birleştirip kendi düzenleyicinde açarsın. (1.2 §5.1, 8.1 madde 4)
 
 **Satır notu, bırakıldığı andaki satır numarasında durur.** Yazar dosyayı sonra değiştirirse kod ekranındaki not işareti başka bir satıra düşebilir. Notun metni yazara giderken satırın o anki metnini de taşır, yazar hangi satırı kastettiğini bilir; notlar listesindeki `dosya:satır` da bırakıldığı yeri gösterir. (1.2 §5.3; canlı deneme, 6 Aralık 2026)
 
@@ -68,7 +70,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Beceriler, araçlar ve kancalar
 
-**Beceri kaynağı yalnız herkese açık GitHub depoları.** Gizli depolar, GitLab gibi başka barındırıcılar ve resmî bir pazar yeri yok. (F9a §2, H-41.3)
+**Beceri kaynağı herkese açık GitHub depoları ve bu Mac'teki klasörler.** Bir klasörden `SKILL.md` içe alınabilir. Gizli depolar, GitLab gibi başka barındırıcılar ve resmî bir pazar yeri yok. (F9a §2, H-41.3)
 
 **MCP sunucularında sınırlar.** pip/uvx paketleri, tek parça ikili sunucular ve kaynaktan derlenen sunucular kurulmaz. OAuth isteyen uzak sunucular bağlanmaz. Yerel bir MCP sunucusu internete çıkamaz; internete çıkan araç uzak sunucu olarak gelmeli. (F9b1 §2, H-46.2 ve H-46.4)
 
@@ -169,6 +171,8 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 ## Motorun API'si
 
 **OpenAPI belgesi yanıtları tiplemez.** `docs/api/openapi.json` istek gövdelerini, yol ve sorgu parametrelerini, jetonu, hata sözleşmesini, `Idempotency-Key`'i ve 429 yanıtını tipler; yanıt gövdeleri şimdilik "herhangi bir JSON" diye geçer. (1.4.0 planı, S2)
+
+**Tarayıcıdan motoru yalnız kendi paneli çağırır.** `Origin` başlığı taşıyan bir `/v1` isteği motorun kendi adresinden (`http://127.0.0.1:4780` ya da `http://localhost:4780`) gelmiyorsa `403 forbidden_origin` alır; başka bir web sayfası motoru çağıramaz. `curl` ve betikler `Origin` göndermez, etkilenmez. İki `Authorization` başlığı taşıyan istek reddedilir; bir yol desteklemediği yöntemle sorulursa `405` ve `Allow` döner. (1.4.1, GPT testi G-5, G-6, G-8)
 
 **Motor saniyede 30 istekle sınırlı.** Bir anda 120 istek geçer, sonra saniyede 30. Fazlası `429 rate_limited` ve `Retry-After: 1` alır; panel bunu "Panel çok sık istek gönderdi" diye yazar. Olay akışları ve panelin dosyaları sayılmaz. Paneli ve uygulamayı bu sınır etkilemez; sınır kendi betiğinle motoru döngüde çağırırsan devreye girer. (1.4.0 planı, S5)
 
