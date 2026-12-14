@@ -269,3 +269,7 @@ Synesis kendiliğinden veri silmez ve saklama süresi uygulamaz; kayıtlar birik
 **Kayıtlar** › **Hata raporu hazırla**. Bir çalışma seçersin ya da seçmezsin. Rapor sürüm bilgisini, motor günlüğünün son 2.000 satırını, çalışmanın olaylarını, işlerini (istem ve cevaplar olmadan) ve kapı sonuçlarını taşır. Anahtarlar her zaman maskelenir; istersen dosya yollarını, adresleri ve proje adını da maskeleyebilirsin. Dosya `~/Downloads/synesis-hata-‹tarih›.zip` olarak yazılır. Onu sorunu bildirdiğin yere ekle.
 
 Bilinen sınırlar: [bilinen-sinirlar.md](bilinen-sinirlar.md).
+
+## Lisans
+
+Synesis özel önizlemedir. © 2026 FHO41. Tüm hakları saklıdır. Kaynak kodu açık değildir. Kullanım sözleşmesi hazırlanıyor.
