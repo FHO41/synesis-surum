@@ -1,22 +1,24 @@
-# Synesis'in bilinen sınırları
+# Kurulhane'nin bilinen sınırları
 
-Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
+Kurulhane `1.5.0` itibarıyla (1.4.x'e kadar adı Synesis'ti). Her madde: ne olur, neden, ne yapabilirsin. Parantez içindeki kaynak, kararın yazılı olduğu tasarım belgesi ve bölümdür (`docs/superpowers/specs/`).
 
-14 Aralık 2026.
+15 Aralık 2026.
 
 ## Platform ve kurulum
 
-**Yalnız macOS.** Windows ve Linux sürümü yok. Synesis'in kum havuzu, Anahtar Zinciri ve kurulum paketi macOS'a göre yazıldı. Başka bir sistemde Synesis'i şimdilik çalıştıramazsın. (F11b §2, H-74; F12a §2)
+**Yalnız macOS.** Windows ve Linux sürümü yok. Kurulhane'nin kum havuzu, Anahtar Zinciri ve kurulum paketi macOS'a göre yazıldı. Başka bir sistemde Kurulhane'yi şimdilik çalıştıramazsın. (F11b §2, H-74; F12a §2)
 
 **Panel yalnız koyu temada.** Mac açık temada olsa da panel koyu açılır; Ayarlar'daki "Açık" seçeneği "İkinci tur" diye kapalı. Açık tema ikinci tura kaldı (G1-b: B, 23 Kasım). (GPT testi G-15)
 
-**Mac App Store'da yok.** Synesis'i `FHO41/synesis-surum`'daki DMG ile `~/Applications`'a kurarsın. Synesis sağlayıcıların komut satırı araçlarını çalıştırıyor ve kendi klasörü dışında dosya yazıyor; App Store'un kum havuzu buna izin vermiyor. (F11b §2)
+**Mac App Store'da yok.** Kurulhane'yi `FHO41/synesis-surum`'daki DMG ile `~/Applications`'a kurarsın. Kurulhane sağlayıcıların komut satırı araçlarını çalıştırıyor ve kendi klasörü dışında dosya yazıyor; App Store'un kum havuzu buna izin vermiyor. (F11b §2)
 
-**Her güncelleme bütün paketi indirir.** Bir güncelleme yaklaşık 57 MB. Fark güncellemesi yok. Synesis yeni sürümü yalnız gösterir, kendiliğinden kurmaz; kurulum her zaman senin düğmen. (F11b §2)
+**Her güncelleme bütün paketi indirir.** Bir güncelleme yaklaşık 57 MB. Fark güncellemesi yok. Kurulhane yeni sürümü yalnız gösterir, kendiliğinden kurmaz; kurulum her zaman senin düğmen. (F11b §2)
 
 **Önceki sürüme dönüş, güncellemeden önce alınan kopyayla olur.** Veritabanını geri çeviren bir göç yok. Yeni sürüm şemayı değiştirdiyse "Önceki sürüme dön" veritabanını kurulum öncesi kopyaya çevirir. O arada açılan çalışmalar o zaman gider; panel onları dönmeden önce sayar. Şema değişmediyse veri olduğu gibi kalır. (F11b §2 ve 4.5)
 
 **Kopyası elle silinmiş bir sürüme dönüş düşer.** `1.3.6` güncelleme öncesi kopyaları sürüme göre saklar: son üç sürümün her birinden en yeni kopya kalır. Ama `~/.synesis/yedek/`'ten bir `guncelleme-` kopyasını elle silersen panel o sürüme dönüşü yine "şema değişmedi" diye sunar, ve şema değiştiyse dönüş düşer. Bu kopyaları elle silme. (Denetim D26, `1.3.6`)
+
+**1.4.x'ten 1.5.0'a geçiş bir kez elle kurulur.** `1.5.0` ile görünen ad Kurulhane oldu, paket de `Kurulhane.app` adını taşıyor. Kurulu 1.4.x'in güncelleyicisi zip'te `Synesis.app` beklediği için yeni sürümü reddeder ve hata gösterir; kurulu uygulamaya dokunmaz. DMG'den `Kurulhane.app`'i `~/Applications`'a sürükle, `Synesis.app`'i çöpe at. Paket kimliği ve `~/.synesis` değişmediği için veri, anahtarlar ve izinler yerinde kalır. Sonra 1.4.x'e dönersen eski ad görünür ve o sürüm sonraki güncellemeleri yine reddeder; o zaman yine elle kurarsın. (`docs/yayin/ad-degisimi-kurulhane.md`)
 
 ## Modeller ve bağlantılar
 
@@ -54,7 +56,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Depoya commit'lenmiş sembolik bağ açılmaz.** Bitmiş çalışmanın kodu daldan okunurken bir sembolik bağ, deponun içini gösterse bile açılmaz; ekran yolun reddedildiğini yazar. Bağın gösterdiği dosyayı ağaçtan kendi yolundan açarsın. (1.2 §5.1; canlı deneme, 6 Aralık 2026)
 
-**"VS Code'da aç" yalnız birleştirilmiş çalışmada çalışır.** Birleştirmeden önce kod Synesis'in çalışma kopyasındadır; orada yaptığın bir değişiklik yazarın işine karışırdı. Düğme o zamana kadar kapalı durur ve "Birleştirince açılır" yazar. Birleştirmeden önce kodu Kod ekranında okur, satırına not bırakırsın. (1.2 §5.4, S-28)
+**"VS Code'da aç" yalnız birleştirilmiş çalışmada çalışır.** Birleştirmeden önce kod Kurulhane'nin çalışma kopyasındadır; orada yaptığın bir değişiklik yazarın işine karışırdı. Düğme o zamana kadar kapalı durur ve "Birleştirince açılır" yazar. Birleştirmeden önce kodu Kod ekranında okur, satırına not bırakırsın. (1.2 §5.4, S-28)
 
 ## Kontroller ve kapılar
 
@@ -94,7 +96,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Tek hat var: oyun araştırması.** Yeni ajan ekleyebilir ve düzenleyebilirsin, ama kendi hattını kuramazsın; akışları sürükle-bırak düzenleyen bir ekran yok. Bir araştırma bitmeden ikincisi başlamaz. (1.3 §5.12; H-133)
 
-**Zaman yalnız Synesis açıkken işler.** Synesis kapalıyken geçen pazartesi kaybolmaz: açılınca o araştırma bir kez yapılır. Birkaç pazartesi kaçtıysa da tek araştırma yapılır. (1.3 §2, §5.1 ve kabul ölçütü 7)
+**Zaman yalnız Kurulhane açıkken işler.** Kurulhane kapalıyken geçen pazartesi kaybolmaz: açılınca o araştırma bir kez yapılır. Birkaç pazartesi kaçtıysa da tek araştırma yapılır. (1.3 §2, §5.1 ve kabul ölçütü 7)
 
 **Sayılar yalnız ücretsiz kaynaklardan gelir.** Araştırmacı App Store listelerini ve sayfalarını, AppBrain'i ve Google Play'i okur. Ücretli pazar verisi (gelir ve indirme tahmini satan servisler) yok. Kaynağı gösterilemeyen sayıyı motor siler ve "kaynak yok" yazar; bu yüzden bazı kartlarda gelir ya da indirme sayısı boş kalır. (1.3 §8 karar 4; `docs/yayin/v13-kaynaklar.md`)
 
@@ -106,9 +108,9 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **`preflight` yalnız mağaza kapısında.** `derleme`, `oyun-deneme`, `tasma` ve `lisans` (ve varlık listesinin `varliklar` denetimi) her denemede ve her faz sonunda çalışır; `varliklar` Yapım fazının sonundan başlayarak listedeki dosyaların oyunda olduğuna da bakar. Google Play'in `preflight` denetimi imzalı AAB'ye bakar; imzalı AAB yalnız Mağaza paketi fazının kapısında yapıldığı için `preflight` de yalnız orada çalışır. (1.3.2 planı, Görev B5; H-147 A)
 
-**Kenney kütüphanesi sabit 11 paket.** Üretim şefi CC0 görsel ve sesi yalnız uygulamayla gelen kütüphaneden alır; başka paket istersen yeni bir Synesis sürümü gerekir. Kütüphanede sprite sheet, vektör ve örnek resimler yok; 1-bit paketi yalnız karo sayfası olarak gelir. Docker kum havuzundaki bir oyun kütüphaneyi göremez (yazarın komutları kapta çalışır). kenney.nl otomatik indirmeyi reddettiği için Synesis oraya hiç gitmez. (1.3.1 planı, Görev 18; H-141 A)
+**Kenney kütüphanesi sabit 11 paket.** Üretim şefi CC0 görsel ve sesi yalnız uygulamayla gelen kütüphaneden alır; başka paket istersen yeni bir Kurulhane sürümü gerekir. Kütüphanede sprite sheet, vektör ve örnek resimler yok; 1-bit paketi yalnız karo sayfası olarak gelir. Docker kum havuzundaki bir oyun kütüphaneyi göremez (yazarın komutları kapta çalışır). kenney.nl otomatik indirmeyi reddettiği için Kurulhane oraya hiç gitmez. (1.3.1 planı, Görev 18; H-141 A)
 
-**Görseller yalnız OceanAPI'den.** Azure kredisi 17 Kasım 2026'da bitti; `1.3.1` Azure'u kullanmaz. OceanAPI reddederse araç bunu söyler ve Üretim şefi CC0 yedeği kullanır. Azure kredisi yenilenince eklenir. Synesis günde en çok 20 görsel ister; ses hiç üretilmez. (1.3.1 planı, şartnameden fark 1; H-135 A)
+**Görseller yalnız OceanAPI'den.** Azure kredisi 17 Kasım 2026'da bitti; `1.3.1` Azure'u kullanmaz. OceanAPI reddederse araç bunu söyler ve Üretim şefi CC0 yedeği kullanır. Azure kredisi yenilenince eklenir. Kurulhane günde en çok 20 görsel ister; ses hiç üretilmez. (1.3.1 planı, şartnameden fark 1; H-135 A)
 
 **Üretilmiş görseli lisans kaydından tanır.** `varliklar` denetimi, üretilecek bir görselin yolundaki dosyanın gerçekten üretildiğini `LISANSLAR.json`'daki `uretildi:` kaydından anlar; bu kaydı görsel aracı yazar. Yazar `LISANSLAR.json`'u da düzenleyebildiği için, görselin yoluna konmuş bir yedeği "üretildi" diye kaydederse denetim bunu yakalamaz; yalnız inceleme yakalar. (1.3.2 planı, Görev A1)
 
@@ -120,23 +122,23 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **Android ve iOS derlemesi yalnız faz sonunda.** Yerel derleme web derlemesinden uzun sürüyor (ölçüm: Android ilk derleme 56 sn, sonrakiler 5 sn; iOS simülatör 11 sn) ve ilk Android derlemesi yaklaşık 1 GB Gradle önbelleği indiriyor. Bu yüzden her denemeden sonra yalnız web derlemesi ve `cap sync` çalışır; Android ve iOS derlemesi her faz kapısında çalışır. Bir denemenin Android'i bozduğu, faz sonuna kadar görünmez. (1.3.1 planı, "My calls"; `docs/yayin/v131-arac-zinciri.md`)
 
-**Açılış denetimi için Android emülatörü, bir Android sistem imajı ve Xcode'un iOS simülatörü gerekir.** `derleme` denetimi her oyunu faz sonunda iPhone simülatöründe ve Android emülatöründe açar (`1.3.8`). Android Studio'nun emülatörü, `system-images` altında bir arm64 imajı ya da Xcode'da bir iOS çalışma zamanı yoksa denetim düşer ve neyin eksik olduğunu yazar; sessizce geçmez. Emülatörün ilk açılışı 1-3 dakika sürer. Synesis kendi simülatörlerini ve emülatörünü kendi klasöründe (`~/.synesis/cache/sim`, `~/.synesis/cache/avd`) açar; seninkilere dokunmaz. (1.3.8 planı, Görev 2)
+**Açılış denetimi için Android emülatörü, bir Android sistem imajı ve Xcode'un iOS simülatörü gerekir.** `derleme` denetimi her oyunu faz sonunda iPhone simülatöründe ve Android emülatöründe açar (`1.3.8`). Android Studio'nun emülatörü, `system-images` altında bir arm64 imajı ya da Xcode'da bir iOS çalışma zamanı yoksa denetim düşer ve neyin eksik olduğunu yazar; sessizce geçmez. Emülatörün ilk açılışı 1-3 dakika sürer. Kurulhane kendi simülatörlerini ve emülatörünü kendi klasöründe (`~/.synesis/cache/sim`, `~/.synesis/cache/avd`) açar; seninkilere dokunmaz. (1.3.8 planı, Görev 2)
 
-**iPhone simülatörü kum havuzunun dışında çalışır.** Simülatördeki uygulama Mac'te koruma alanı olmadan koşar. Bu yüzden Synesis oyunu açmadan önce oyunun iOS kodunu (`ios/` altındaki Swift ve C dosyaları, `Package.swift`'in paket satırları) şablonunkiyle karşılaştırır; fark varsa açmaz ve denetim düşer. Oyunun kendi kodu `src/` altında kalır. Simülatöre kurulan kopyada oyunun sayfası sıkı bir içerik güvenliği kuralıyla (CSP) açılır: ağ çağrısı, form ve gömülü sayfa kapalı. Kalan risk: oyun bir bağlantıya giderek (sayfa değiştirme) dışarıya bir istek atabilir. Android emülatörünün ağı ise oyun kurulmadan kapatılır ve kapalı olduğu denetlenir. (1.3.8 planı, Global Constraints)
+**iPhone simülatörü kum havuzunun dışında çalışır.** Simülatördeki uygulama Mac'te koruma alanı olmadan koşar. Bu yüzden Kurulhane oyunu açmadan önce oyunun iOS kodunu (`ios/` altındaki Swift ve C dosyaları, `Package.swift`'in paket satırları) şablonunkiyle karşılaştırır; fark varsa açmaz ve denetim düşer. Oyunun kendi kodu `src/` altında kalır. Simülatöre kurulan kopyada oyunun sayfası sıkı bir içerik güvenliği kuralıyla (CSP) açılır: ağ çağrısı, form ve gömülü sayfa kapalı. Kalan risk: oyun bir bağlantıya giderek (sayfa değiştirme) dışarıya bir istek atabilir. Android emülatörünün ağı ise oyun kurulmadan kapatılır ve kapalı olduğu denetlenir. (1.3.8 planı, Global Constraints)
 
-**`1.3.8`'den önce yapılan oyunlar iPhone'da açılmaz.** Eski şablonun iOS kodu sahne düzenini (UIScene) kullanmıyor; iOS 27 SDK'sıyla derlenince uygulama açılır açılmaz kapanır. Böyle bir oyun yeniden paketlenirse açılış denetimi "açılışta kapandı" der ve oyun mağaza adımına geçmez. Synesis eski oyunun iOS dosyalarını kendiliğinden yenilemez. (1.3.8 planı, Görev 1)
+**`1.3.8`'den önce yapılan oyunlar iPhone'da açılmaz.** Eski şablonun iOS kodu sahne düzenini (UIScene) kullanmıyor; iOS 27 SDK'sıyla derlenince uygulama açılır açılmaz kapanır. Böyle bir oyun yeniden paketlenirse açılış denetimi "açılışta kapandı" der ve oyun mağaza adımına geçmez. Kurulhane eski oyunun iOS dosyalarını kendiliğinden yenilemez. (1.3.8 planı, Görev 1)
 
-**Oyunlar klasörünü değiştirmek eski oyunları taşımaz.** Ayarlar'daki Oyunlar klasörü yalnız bundan sonra açılacak oyunların yeridir. Eski oyunlar eski yerinde kalır ve Synesis onları orada çalıştırmayı sürdürür. Araştırma deposu da taşınmaz: bir sonraki araştırma yeni klasörde yeni bir `arastirma` deposu açar; eski raporlar eski depoda kalır ve Fikirler ekranında açılmayı sürdürür. Bir oyunu taşımak istersen klasörü kendin taşır, projeyi Synesis'te yeniden eklersin. (1.3 §5.3)
+**Oyunlar klasörünü değiştirmek eski oyunları taşımaz.** Ayarlar'daki Oyunlar klasörü yalnız bundan sonra açılacak oyunların yeridir. Eski oyunlar eski yerinde kalır ve Kurulhane onları orada çalıştırmayı sürdürür. Araştırma deposu da taşınmaz: bir sonraki araştırma yeni klasörde yeni bir `arastirma` deposu açar; eski raporlar eski depoda kalır ve Fikirler ekranında açılmayı sürdürür. Bir oyunu taşımak istersen klasörü kendin taşır, projeyi Kurulhane'de yeniden eklersin. (1.3 §5.3)
 
-**Oyunun klasörü ev klasöründe olmalı.** Oyunlar klasörü ev klasörünün içinde, Synesis'in kendi klasörünün (`~/.synesis`) dışında olmalı; oraya giden bir kısayol da reddedilir. Dış diske oyun açılmaz. (1.3.1 planı, Görev 12)
+**Oyunun klasörü ev klasöründe olmalı.** Oyunlar klasörü ev klasörünün içinde, Kurulhane'nin kendi klasörünün (`~/.synesis`) dışında olmalı; oraya giden bir kısayol da reddedilir. Dış diske oyun açılmaz. (1.3.1 planı, Görev 12)
 
 ## Mağaza
 
-**Yalnız iç test kanalı ve TestFlight.** "Yükle" oyunu Google Play'in iç test kanalına ve App Store Connect'e gönderir. Kapalı ya da açık test, üretim, kademeli yayın, fiyat ve uygulama içi satış Synesis'te yok; onları Play Console'da ve App Store Connect'te kendin yaparsın. (1.3.2 planı, Global Constraints)
+**Yalnız iç test kanalı ve TestFlight.** "Yükle" oyunu Google Play'in iç test kanalına ve App Store Connect'e gönderir. Kapalı ya da açık test, üretim, kademeli yayın, fiyat ve uygulama içi satış Kurulhane'de yok; onları Play Console'da ve App Store Connect'te kendin yaparsın. (1.3.2 planı, Global Constraints)
 
-**App Store'un mağaza metni ve görselleri yüklenmez.** Synesis iki dilde metni ve App Store boyutundaki ekran görüntülerini hazırlar (`magaza/`), ama App Store Connect'e yalnız paket gider; TestFlight için paket yeter. Herkese açık App Store yayınında metinleri ve görselleri App Store Connect'te elle koyarsın. Play'in metinleri ve görselleri ise yüklemeyle birlikte gider. (1.3.2 planı, tasarımdan sapma 6)
+**App Store'un mağaza metni ve görselleri yüklenmez.** Kurulhane iki dilde metni ve App Store boyutundaki ekran görüntülerini hazırlar (`magaza/`), ama App Store Connect'e yalnız paket gider; TestFlight için paket yeter. Herkese açık App Store yayınında metinleri ve görselleri App Store Connect'te elle koyarsın. Play'in metinleri ve görselleri ise yüklemeyle birlikte gider. (1.3.2 planı, tasarımdan sapma 6)
 
-**Yüklemeden önce oyunu sen oynarsın; yalnız Android'de.** Mağaza kartı oyunu Android emülatörü penceresinde açar ("Android'de oyna"); "Oynadım, mağazaya değer" basılmadan Yükle açılmaz ve yeni bir yapım onayı sıfırlar. iPhone'da oynatılmaz: simülatör kum havuzunun dışında çalıştığı için Synesis onu yalnız denetim için, birkaç saniye açar; iPhone'dan kartta yalnız açılış görüntüsü var. Emülatörün dili İngilizce, oyun da İngilizce açılır; Türkçe metinler oyun denemesinde ayrıca denetlenir. Pencereyi kapatınca emülatör kapanır. (1.3.8 planı, Görev 3)
+**Yüklemeden önce oyunu sen oynarsın; yalnız Android'de.** Mağaza kartı oyunu Android emülatörü penceresinde açar ("Android'de oyna"); "Oynadım, mağazaya değer" basılmadan Yükle açılmaz ve yeni bir yapım onayı sıfırlar. iPhone'da oynatılmaz: simülatör kum havuzunun dışında çalıştığı için Kurulhane onu yalnız denetim için, birkaç saniye açar; iPhone'dan kartta yalnız açılış görüntüsü var. Emülatörün dili İngilizce, oyun da İngilizce açılır; Türkçe metinler oyun denemesinde ayrıca denetlenir. Pencereyi kapatınca emülatör kapanır. (1.3.8 planı, Görev 3)
 
 **İlk kayıt her oyunda elle yapılır.** Play'de uygulamayı oluşturmak, anketler ve ilk AAB; Apple'da paket kimliği, profil ve App Store Connect kaydı; anahtarların Drive kopyası. Bu altı madde işaretlenmeden "Yükle" açılmaz. Rehber: `docs/yayin/ilk-magaza-kaydi.md`. (1.3.2 planı, Görev B7)
 
@@ -150,7 +152,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 ## Veri
 
-**Saklama süresi yok.** Kayıtlar, çalışma klasörleri ve olaylar birikir; Synesis kendiliğinden temizlemez. Ayarlar › Yer aç, senin düğmenle önbelleği ve 30 günden önce biten çalışmaların klasörlerini siler. Planlar ve veritabanı satırları kalır; o çalışmaların dökümleri, kontrol çıktıları ve kanıt görüntüleri artık açılmaz. Ne kadar yer tuttuğunu Yer aç ve Dışa aktar'ın tahmini gösterir. (F11a §2, S2; F12b §2; 1.1 §5.6, S-24)
+**Saklama süresi yok.** Kayıtlar, çalışma klasörleri ve olaylar birikir; Kurulhane kendiliğinden temizlemez. Ayarlar › Yer aç, senin düğmenle önbelleği ve 30 günden önce biten çalışmaların klasörlerini siler. Planlar ve veritabanı satırları kalır; o çalışmaların dökümleri, kontrol çıktıları ve kanıt görüntüleri artık açılmaz. Ne kadar yer tuttuğunu Yer aç ve Dışa aktar'ın tahmini gösterir. (F11a §2, S2; F12b §2; 1.1 §5.6, S-24)
 
 **Kaldırılan projenin görev metinleri olay günlüğünde kalır.** Projeyi kaldırınca çalışma klasörleri, çalışma ağaçları, ekip, beceri izinleri ve ölçüm vakaları silinir; olay günlüğü yalnız eklenir ve silinemez, bu yüzden çalışmaların istek metinleri ve kararlar olayların içinde durur. Kayıtlar ekranı bu olayları "kaldırılmış proje: <ad>" etiketiyle gösterir. Kaldırmadan önce alınan yedek Yedekler'de durur. (1.1 §5.5, S-19; H-116)
 
@@ -158,7 +160,7 @@ Synesis `1.4.0` itibarıyla. Her madde: ne olur, neden, ne yapabilirsin. Parante
 
 **`1.3.6`'dan önce alınan tek proje dışa aktarması geri yüklenmeyebilir.** O zip'teki veritabanında başka projelere işaret eden sahipsiz satırlar kalmış olabilir. Yabancı anahtar denetimi yapan bir göç böyle bir kopyada durur. `1.3.6` ve sonrasında alınan tek proje dışa aktarması bu satırları bırakmaz; bütün veritabanının dışa aktarması ve otomatik yedekler bundan etkilenmez. (Denetim D22, `1.3.6`)
 
-**İlk dışa aktarmada ya da ilk hata raporunda macOS İndirilenler izni ister (B-17).** "Synesis, İndirilenler klasörünüzdeki dosyalara erişmek istiyor" sorusuna İzin Ver de. Reddedersen dışa aktarma "İndirilenler'e yazılamadı" diye kırmızı biter. İzni sonradan Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler'den açabilirsin. Soru cevaplanana kadar dışa aktarma "yazılıyor"da bekler; "Vazgeç" de ancak soru cevaplanınca sonuçlanır. Hata raporu da İndirilenler'e yazar (`synesis-hata-‹tarih›.zip`); izin ikisi için aynıdır. Synesis İndirilenler'e yalnız dışa aktarma ve hata raporu yazarken dokunur, açılırken hiç dokunmaz. (F12b 5.2; B-17, `0.13.1`)
+**İlk dışa aktarmada ya da ilk hata raporunda macOS İndirilenler izni ister (B-17).** "Kurulhane, İndirilenler klasörünüzdeki dosyalara erişmek istiyor" sorusuna İzin Ver de. Reddedersen dışa aktarma "İndirilenler'e yazılamadı" diye kırmızı biter. İzni sonradan Sistem Ayarları › Gizlilik ve Güvenlik › Dosyalar ve Klasörler'den açabilirsin. Soru cevaplanana kadar dışa aktarma "yazılıyor"da bekler; "Vazgeç" de ancak soru cevaplanınca sonuçlanır. Hata raporu da İndirilenler'e yazar (`synesis-hata-‹tarih›.zip`); izin ikisi için aynıdır. Kurulhane İndirilenler'e yalnız dışa aktarma ve hata raporu yazarken dokunur, açılırken hiç dokunmaz. (F12b 5.2; B-17, `0.13.1`)
 
 **Dışa aktarma tahmini üst sınırdır.** Tahmin bütün veritabanının ve dosyaların sıkıştırılmamış boyutunu sayar. Tek proje dışa aktarmasında zip çok daha küçük çıkar. Örnek: tahmin 8,8 MB, zip 2,3 MB. (F12b 5.2)
 

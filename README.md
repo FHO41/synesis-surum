@@ -1,41 +1,41 @@
-# Synesis kullanım kılavuzu
+# Kurulhane kullanım kılavuzu
 
-14 Aralık 2026, Synesis `1.4.1`. Ekran görüntüleri 8 Aralık'ta, 1.3.1'de panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
+15 Aralık 2026, Kurulhane `1.5.0` (1.4.x'e kadar adı Synesis'ti). Ekran görüntüleri 8 Aralık'ta, 1.3.1'de panelin örnek verisiyle çekildi (sağ üstte "Örnek veri"); senin ekranında kendi projelerin görünür.
 
-## Synesis nedir
+## Kurulhane nedir
 
-Synesis, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. Bir Git deposuna bir istek yazarsın ("ödeme sayfasına iade bağlantısı ekle" gibi). Birkaç yapay zekâ modeli bir kurul olarak isteği bir plana döker; sen planı onaylarsın. Sonra bir model kodu yazar, Synesis projenin testlerini ve kontrollerini koşar, başka bir model kodu inceler. Sonunda değişikliği görüp ana dala birleştirip birleştirmeyeceğine sen karar verirsin. Bir çalışma hiçbir şeyi uzak depoya göndermez ve yayına almaz. Yalnız iki düğme dışarıya bir şey gönderir, ikisi de mağaza kartında ve senin basmanla: **Yükle** oyunu Play'in iç test kanalına ve TestFlight'a, **Sayfaları yayımla** gizlilik ve destek sayfalarını `FHO41/oyunlar` deposuna gönderir.
+Kurulhane, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. Bir Git deposuna bir istek yazarsın ("ödeme sayfasına iade bağlantısı ekle" gibi). Birkaç yapay zekâ modeli bir kurul olarak isteği bir plana döker; sen planı onaylarsın. Sonra bir model kodu yazar, Kurulhane projenin testlerini ve kontrollerini koşar, başka bir model kodu inceler. Sonunda değişikliği görüp ana dala birleştirip birleştirmeyeceğine sen karar verirsin. Bir çalışma hiçbir şeyi uzak depoya göndermez ve yayına almaz. Yalnız iki düğme dışarıya bir şey gönderir, ikisi de mağaza kartında ve senin basmanla: **Yükle** oyunu Play'in iç test kanalına ve TestFlight'a, **Sayfaları yayımla** gizlilik ve destek sayfalarını `FHO41/oyunlar` deposuna gönderir.
 
 ![Ana sayfa: bekleyen kararlar, süren çalışmalar, Şef Kurulu ve motorun durumu](goruntu/ana-sayfa.webp)
 
 ## Gerekenler
 
-- **Mac:** macOS 13 ya da daha yeni; Apple Silicon ya da Intel. Synesis yalnız macOS'ta çalışır.
+- **Mac:** macOS 13 ya da daha yeni; Apple Silicon ya da Intel. Kurulhane yalnız macOS'ta çalışır.
 - **Git:** `git --version` bir sürüm yazmalı. Yoksa Terminal'de `xcode-select --install`.
 - **Claude Code:** Claude'un komut satırı aracı bilgisayarında kurulu olmalı; `claude --version` bir sürüm yazmalı. Kurulumu Claude Code'un belgelerinde anlatılıyor (docs.claude.com).
-- **Claude aboneliği:** Claude Pro ya da Max. Synesis modelleri aboneliğinle çalıştırır. İstersen sonradan bir API anahtarı da bağlayabilirsin.
-- **İsteğe bağlı, Docker Desktop:** projeleri ayrı bir kapta çalıştırmak için. Docker olmadan Synesis macOS'un kendi kum havuzunu kullanır.
-- **Projenin kendi araçları:** Synesis projenin testlerini ve kontrollerini senin bilgisayarında koşar. Projen Node istiyorsa Node, Go istiyorsa Go kurulu olmalı.
+- **Claude aboneliği:** Claude Pro ya da Max. Kurulhane modelleri aboneliğinle çalıştırır. İstersen sonradan bir API anahtarı da bağlayabilirsin.
+- **İsteğe bağlı, Docker Desktop:** projeleri ayrı bir kapta çalıştırmak için. Docker olmadan Kurulhane macOS'un kendi kum havuzunu kullanır.
+- **Projenin kendi araçları:** Kurulhane projenin testlerini ve kontrollerini senin bilgisayarında koşar. Projen Node istiyorsa Node, Go istiyorsa Go kurulu olmalı.
 
 ## İndirme ve kurulum
 
-1. <https://github.com/FHO41/synesis-surum/releases> sayfasında en yeni sürümü aç ve `Synesis-‹sürüm›.dmg`'yi indir.
-2. DMG'yi aç ve Synesis'i yanındaki Uygulamalar klasörüne sürükle. Mac'te yönetici olmayan (Standart) bir hesaptaysan bunun yerine kendi Uygulamalar klasörünü kullan: Terminal'de `mkdir -p ~/Applications`, sonra Synesis'i Finder'da ev klasöründeki Applications'a sürükle. Ortak Uygulamalar klasörüne kopyalamak yönetici parolası ister ve oradaki Synesis kendini güncelleyemez.
-3. Synesis'i aç. Uygulama Apple tarafından onaylıdır; macOS "internetten indirildi" diye bir kez sorar, Aç de.
+1. <https://github.com/FHO41/synesis-surum/releases> sayfasında en yeni sürümü aç ve `Kurulhane-‹sürüm›.dmg`'yi indir.
+2. DMG'yi aç ve Kurulhane'yi yanındaki Uygulamalar klasörüne sürükle. Mac'te yönetici olmayan (Standart) bir hesaptaysan bunun yerine kendi Uygulamalar klasörünü kullan: Terminal'de `mkdir -p ~/Applications`, sonra Kurulhane'yi Finder'da ev klasöründeki Applications'a sürükle. Ortak Uygulamalar klasörüne kopyalamak yönetici parolası ister ve oradaki Kurulhane kendini güncelleyemez.
+3. Kurulhane'yi aç. Uygulama Apple tarafından onaylıdır; macOS "internetten indirildi" diye bir kez sorar, Aç de.
 
 ## İlk açılış
 
-Synesis iki parçadan oluşur: pencere (panel) ve arka planda çalışan motor. Pencere açılınca motoru kendisi başlatır. Pencereyi kapatmak pencereyi gizler; çalışmaların sürer. Menü çubuğunda Synesis'in S simgesi durur: menüsünün ilk satırı kaç çalışmanın sürdüğünü ve kaçının senden karar beklediğini yazar (10 saniyede bir yenilenir). Pencereyi simgenin menüsündeki **Synesis'i Aç** ya da Dock'taki simge geri getirir. **Synesis'ten Çık** (ya da ⌘Q) yalnız pencereyi kapatır, motor çalışmayı sürdürür. Motoru da durdurmak için **Motoru Durdur ve Çık**.
+Kurulhane iki parçadan oluşur: pencere (panel) ve arka planda çalışan motor. Pencere açılınca motoru kendisi başlatır. Pencereyi kapatmak pencereyi gizler; çalışmaların sürer. Menü çubuğunda Kurulhane'nin S simgesi durur: menüsünün ilk satırı kaç çalışmanın sürdüğünü ve kaçının senden karar beklediğini yazar (10 saniyede bir yenilenir). Pencereyi simgenin menüsündeki **Kurulhane'yi Aç** ya da Dock'taki simge geri getirir. **Kurulhane'den Çık** (ya da ⌘Q) yalnız pencereyi kapatır, motor çalışmayı sürdürür. Motoru da durdurmak için **Motoru Durdur ve Çık**.
 
-Synesis'in bütün verisi senin bilgisayarında, `~/.synesis` klasöründe durur (ayrıntı: Verinin yeri).
+Kurulhane'nin bütün verisi senin bilgisayarında, `~/.synesis` klasöründe durur (ayrıntı: Verinin yeri).
 
 ## Claude hesabını bağlama
 
 1. Terminal'de `claude setup-token` komutunu çalıştır. Tarayıcıda Claude hesabınla giriş yapıp izin verirsin.
 2. Terminal `sk-ant-oat01-` ile başlayan bir satır yazar. Bu satırı kopyala.
-3. Synesis'te **Bağlantılar**'a git. Anthropic kartında **Abonelik jetonu** alanına satırı yapıştır ve **Jetonu kaydet**'e bas.
+3. Kurulhane'de **Bağlantılar**'a git. Anthropic kartında **Abonelik jetonu** alanına satırı yapıştır ve **Jetonu kaydet**'e bas.
 
-Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, kayıtlarda ve dosyalarda hiçbir zaman açık görünmez. Synesis Claude'u bu jetonla kendi klasöründe çalıştırır; senin `~/.claude` ayarlarına dokunmaz.
+Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, kayıtlarda ve dosyalarda hiçbir zaman açık görünmez. Kurulhane Claude'u bu jetonla kendi klasöründe çalıştırır; senin `~/.claude` ayarlarına dokunmaz.
 
 ![Bağlantılar: Claude hesabı ve abonelik jetonu alanı](goruntu/baglantilar.webp)
 
@@ -46,7 +46,7 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 1. **Depo:** bilgisayarındaki bir Git deposunun klasörü. Yolu yaz ya da **Gözat** ile seç, sonra **Depoyu ekle**. Klasör en az bir commit'i olan bir Git deposu olmalı. Yeni bir depo açıyorsan Terminal'de: `git init`, bir dosya ekle, `git add .`, `git commit -m ilk`. Git "Please tell me who you are" derse yazdığı iki `git config` komutunu çalıştır ve commit'i yinele.
 2. **Kurul:** planı kaç şef yazsın. Solo tek şef; Pair (önerilen) iki şef, planları ayrı yazıp birbirini eleştirir. Triad (üç şef) bu adımda henüz seçilmez ("İkinci tur" yazar); proje eklendikten sonra Şef Kurulu ekranından seçilir.
 3. **Ekip:** kodu yazan model (yazar) ve farkı bağımsız inceleyen model (denetçi). Varsayılanlar hazır gelir. Yalnız Claude bağlıysa kurul ve ekip yalnız Claude modellerinden kurulur; OpenAI'ı sonradan bağlarsan GPT'yi Şef Kurulu ve Ekip ekranlarından eklersin.
-4. **Otonomi ve politika:** "Plan onayı, sonra otomatik" (planı sen onaylarsın, sonra Synesis yazar ve sınar), "Kritik kararlarda sor" ya da "Her fazda onay". Burada korumalı yolları da yazarsın (örneğin `migrations/**`): bu yollara dokunacak bir görev yazmadan önce senden onay ister.
+4. **Otonomi ve politika:** "Plan onayı, sonra otomatik" (planı sen onaylarsın, sonra Kurulhane yazar ve sınar), "Kritik kararlarda sor" ya da "Her fazda onay". Burada korumalı yolları da yazarsın (örneğin `migrations/**`): bu yollara dokunacak bir görev yazmadan önce senden onay ister.
 5. **Kontroller:** projenin test, tip denetimi ve lint komutları.
 6. **Özet:** **Kaydet ve projeye git**.
 
@@ -59,7 +59,7 @@ Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, k
 3. **Planı onayla.** Plan hazır olunca çalışma sol menüde "senden bekleyen" olarak görünür. Planı oku; uygunsa **Onayla**. Uygun değilse **Reddet**: çalışma iptal olur; isteğini düzeltip yeni bir çalışma başlatırsın.
 4. **İzle.** **İzleme** ekranında görevleri, denemeleri ve yazarın canlı kaydını görürsün. Yazara not gönderebilirsin; not bir sonraki adımında ulaşır.
 5. **İncele.** Yazar bitirince kontroller koşar ve denetçi kodu inceler. **Kod İnceleme** ekranında değişen dosyaları ve bulguları görürsün.
-6. **Birleştir.** Synesis her çalışmada projenin hafızasını da günceller: deponun içindeki `.synesis/` klasörü (mimari özeti ve kalıcı kararlar). Bu yüzden isteğin "başka dosyaya dokunma" dese de değişen dosyalarda `.synesis/architecture.md` görebilirsin. **Rapor** ekranında ne yapıldığını, kontrollerin sonucunu ve maliyeti görürsün. Uygunsa **main dalına birleştir** › **Birleştir**. Düğme, çalışma başladığında deponda açık olan dalın adını yazar; çoğu depoda bu `main`'dir. Birleştirme yalnız yereldir. Beğenmezsen birleştirmeyi aynı yerden **Geri al**.
+6. **Birleştir.** Kurulhane her çalışmada projenin hafızasını da günceller: deponun içindeki `.synesis/` klasörü (mimari özeti ve kalıcı kararlar). Bu yüzden isteğin "başka dosyaya dokunma" dese de değişen dosyalarda `.synesis/architecture.md` görebilirsin. **Rapor** ekranında ne yapıldığını, kontrollerin sonucunu ve maliyeti görürsün. Uygunsa **main dalına birleştir** › **Birleştir**. Düğme, çalışma başladığında deponda açık olan dalın adını yazar; çoğu depoda bu `main`'dir. Birleştirme yalnız yereldir. Beğenmezsen birleştirmeyi aynı yerden **Geri al**.
 
 ![Planlama Odası: iki şefin planı, ortak plan ve Onayla düğmesi](goruntu/plan-onayi.webp)
 
@@ -91,7 +91,7 @@ Sol menüde **Kod** ya da İzleme'de **Kodu izle**, yazarın yazdığı kodu yaz
 
 Kodu Claude yerine OpenAI'ın Codex'i de yazabilir (`1.1.0`). ChatGPT üyeliğin ya da bir OpenAI API anahtarın yeter.
 
-1. **Bağlantılar** › OpenAI kartı. Üyelikle bağlanacaksan kartta yazan satırı Terminal'de çalıştır ve tarayıcıda ChatGPT girişini onayla. Terminal "Successfully logged in" deyince sayfayı yenile. Synesis Codex'i kendi klasöründe çalıştırır; senin `~/.codex` ayarlarına dokunmaz.
+1. **Bağlantılar** › OpenAI kartı. Üyelikle bağlanacaksan kartta yazan satırı Terminal'de çalıştır ve tarayıcıda ChatGPT girişini onayla. Terminal "Successfully logged in" deyince sayfayı yenile. Kurulhane Codex'i kendi klasöründe çalıştırır; senin `~/.codex` ayarlarına dokunmaz.
 2. Kartta **Sağlık ve yetenek testi**'ni çalıştır. Test yazma adımını da dener; geçerse **Modeller** ekranında o modelin "Yazar" sütunu "kanıtlı" olur. Başka bir OpenAI modelini **Modeller**'de satırını açıp **Yetenek denemesi** ile sınarsın. Otomatik yönlendirme (Auto) yazarlığı yalnız kanıtlı modellere verir.
 3. **Ekip** › **Ana geliştirici** › **Bağlantı**'da OpenAI'ı ve modeli seç, kaydet.
 
@@ -110,7 +110,7 @@ Yazan rollerin kartında iki anahtar daha var:
 
 ## Ajanlar ve araştırma hattı
 
-`1.3.0` ile Synesis'e ajanlar geldi. Ajan, kendi işi, modeli, talimatı ve izinleri olan bir çalışandır. İlk hat oyun stüdyosu hattıdır: Araştırmacı ajan yurt dışında tutmuş küçük mobil oyunları bulur, sen birini seçersin.
+`1.3.0` ile Kurulhane'ye ajanlar geldi. Ajan, kendi işi, modeli, talimatı ve izinleri olan bir çalışandır. İlk hat oyun stüdyosu hattıdır: Araştırmacı ajan yurt dışında tutmuş küçük mobil oyunları bulur, sen birini seçersin.
 
 **Ajanlar.** Sol menüde **Ajanlar** dört hazır ajanı listeler: Araştırmacı, Üretim şefi, Denetçi ve Mağaza hazırlayıcı. Araştırmacı fikir bulur; `1.3.1` ile Üretim şefi oyunu yazar, Denetçi denetler. `1.3.3` ile Mağaza hazırlayıcı oyunun mağaza metinlerini ve vitrin sahnesini yazar (bkz. Mağaza). Bir ajana basınca düzenleyici açılır:
 
@@ -120,9 +120,9 @@ Yazan rollerin kartında iki anahtar daha var:
 - **Araçlar ve beceriler:** ajan yalnız burada açtığın MCP araçlarını ve becerileri kullanır. Listeye Beceriler ekranında onayladıkların gelir.
 - **İnternet:** ajanın gidebileceği adresler. Listede olmayan her adres kapalıdır; liste boşsa ajan internete hiç çıkmaz. Bir adrese bekleme verirsen (örneğin AppBrain için 2000 ms) ajan o adrese iki bağlantı arasında en az o kadar bekler. İnternet listesi yalnız Claude ve Codex bağlantısında çalışır.
 - **Harcama:** çalışma başına OceanAPI ve Azure kredisi üst sınırı. Boş bırakırsan o kredi harcanmaz. Kredi yalnız senin onayınla harcanır (bkz. Oyun yapımı).
-- **Zaman:** yok, haftalık ya da günlük, saatiyle. Araştırmacı her pazartesi 09:00'da başlar. Zaman yalnız Synesis açıkken işler.
+- **Zaman:** yok, haftalık ya da günlük, saatiyle. Araştırmacı her pazartesi 09:00'da başlar. Zaman yalnız Kurulhane açıkken işler.
 
-**Kapat** ajanı durdurur: zamanı işlemez, hatta başlatılamaz. **Aç** onu geri açar. **Kopyala** ajanın bir kopyasından yeni bir ajan açar; **Yeni ajan** boş bir ajan açar. Hazır bir ajanı **Varsayılana dön** ile Synesis'in verdiği hâle döndürürsün; talimat, model, izinler ve zaman geri döner, düğme bir kez daha "Evet, ilk hâline dön" ister.
+**Kapat** ajanı durdurur: zamanı işlemez, hatta başlatılamaz. **Aç** onu geri açar. **Kopyala** ajanın bir kopyasından yeni bir ajan açar; **Yeni ajan** boş bir ajan açar. Hazır bir ajanı **Varsayılana dön** ile Kurulhane'nin verdiği hâle döndürürsün; talimat, model, izinler ve zaman geri döner, düğme bir kez daha "Evet, ilk hâline dön" ister.
 
 **Hat.** Sol menüde **Hat**, oyun stüdyosu hattını gösterir:
 
@@ -130,7 +130,7 @@ Yazan rollerin kartında iki anahtar daha var:
 - **Hattaki işler:** her araştırma ve her oyun bir satır. Satır aşamasını, ajanı ve son durumu yazar. Satırı açınca kim neyi ne zaman yaptı, sırayla görünür.
 - **Ajanlar:** hattaki ajanlar, çalışıyor ya da boşta, ve sıradaki işin saati.
 
-Pazartesiyi beklemek istemezsen **Şimdi araştır**'a bas. Bir araştırma sürerken düğme kapalıdır ve nedenini yazar. Synesis kapalıyken bir pazartesi geçtiyse açılınca o araştırma bir kez yapılır; sonra zaman bir sonraki pazartesiye geçer.
+Pazartesiyi beklemek istemezsen **Şimdi araştır**'a bas. Bir araştırma sürerken düğme kapalıdır ve nedenini yazar. Kurulhane kapalıyken bir pazartesi geçtiyse açılınca o araştırma bir kez yapılır; sonra zaman bir sonraki pazartesiye geçer.
 
 **Araştırma.** Araştırmacı App Store listelerini ve sayfalarını, AppBrain'i ve Google Play'i okur. En çok 10 fikir yazar. Kanıtlı fikirler önce gelir: bunların yurt dışında tutmuş bir örnek oyunu vardır. Türetilmiş fikirler sonra gelir. Rapor `~/Oyunlar/arastirma` deposunda, o günün klasöründe durur: `fikirler.json` ve `rapor.md`. Motor raporu okurken her sayının kaynağına bakar; kaynağı olmayan sayıyı siler ve yerine "kaynak yok" yazar. Rapor üç denemede okunur hâle gelmezse çalışma durur ve nedenini İzleme'de yazar.
 
@@ -139,31 +139,31 @@ Pazartesiyi beklemek istemezsen **Şimdi araştır**'a bas. Bir araştırma sür
 - **Bunu yap:** o fikri seçer. Açılan kutuya isteğe bağlı bir not yazabilirsin (en çok 2000 karakter).
 - **Hiçbiri:** hiçbir fikri seçmez. Notun bir sonraki araştırmaya yön verir, örneğin "kart ya da tahta oyunu bak".
 
-Seçimden sonra rapor araştırma deposuna birleşir ve çalışma biter. Notun bir sonraki araştırmanın isteminde görünür. Seçtiğin fikirden Synesis oyun projesini kendisi açar; Fikirler ekranı oyunun sırada mı, açıldı mı olduğunu yazar ve **Oyunu aç** ile oyunun çalışmasına gidersin.
+Seçimden sonra rapor araştırma deposuna birleşir ve çalışma biter. Notun bir sonraki araştırmanın isteminde görünür. Seçtiğin fikirden Kurulhane oyun projesini kendisi açar; Fikirler ekranı oyunun sırada mı, açıldı mı olduğunu yazar ve **Oyunu aç** ile oyunun çalışmasına gidersin.
 
 ## Oyun yapımı
 
 `1.3.1` ile Fikirler'de seçtiğin fikir oynanabilir, denetlenmiş bir oyuna dönüşür. Oyunu Üretim şefi yazar, Denetçi denetler; motor her adımda oyunu kendisi derler ve oynatır.
 
-**Proje kendiliğinden açılır.** Seçimden sonra Synesis Oyunlar klasöründe oyuna kısa bir adla bir klasör açar (örneğin `~/Oyunlar/renk-kavanozu`; ad alınmışsa `-2`, `-3`), içine Phaser 3 ve Capacitor 7 başlangıç kodunu yazar, ilk commit'i atar, projeyi kaydeder ve oyun yapımı çalışmasını başlatır. Oyun denemesinin görünmez tarayıcısı henüz indirilmemişse önce onu indirir (105 MB, bir kez). Klasörde senin bir dosyan varsa oraya yazmaz; proje açılamazsa iş Hat'ta "Seni bekleyenler"e düşer, nedeni yazar ve **Yeniden dene** ile tekrar denersin.
+**Proje kendiliğinden açılır.** Seçimden sonra Kurulhane Oyunlar klasöründe oyuna kısa bir adla bir klasör açar (örneğin `~/Oyunlar/renk-kavanozu`; ad alınmışsa `-2`, `-3`), içine Phaser 3 ve Capacitor 7 başlangıç kodunu yazar, ilk commit'i atar, projeyi kaydeder ve oyun yapımı çalışmasını başlatır. Oyun denemesinin görünmez tarayıcısı henüz indirilmemişse önce onu indirir (105 MB, bir kez). Klasörde senin bir dosyan varsa oraya yazmaz; proje açılamazsa iş Hat'ta "Seni bekleyenler"e düşer, nedeni yazar ve **Yeniden dene** ile tekrar denersin.
 
 **Aynı anda tek oyun yapılır.** Bir oyun yapımda ya da denetimdeyken yeni seçim sıraya girer; Hat'ta "Sırada 1" yazar. Sıradaki oyun, önceki oyun bitince ya da senden bir karar beklemeye başlayınca açılır.
 
-**Oyunlar klasörü.** Ayarlar'da **Oyunlar klasörü** yeni oyunların açılacağı yeri gösterir (varsayılan `~/Oyunlar`). **Klasör seç** ile değiştirir, **Varsayılana dön** ile geri alırsın. Klasör ev klasörünün içinde olmalı ve Synesis'in kendi klasöründe olmamalı; Synesis'in klasörüne giden bir kısayol da reddedilir. Klasörü değiştirmek eski oyunları taşımaz; onlar yerinde kalır.
+**Oyunlar klasörü.** Ayarlar'da **Oyunlar klasörü** yeni oyunların açılacağı yeri gösterir (varsayılan `~/Oyunlar`). **Klasör seç** ile değiştirir, **Varsayılana dön** ile geri alırsın. Klasör ev klasörünün içinde olmalı ve Kurulhane'nin kendi klasöründe olmamalı; Kurulhane'nin klasörüne giden bir kısayol da reddedilir. Klasörü değiştirmek eski oyunları taşımaz; onlar yerinde kalır.
 
 **Üç aşama.** Oyun yapımı çalışması üç fazdan geçer:
 
-1. **Oyun belgesi:** Üretim şefi oyunun kurallarını, ekranlarını ve varlık listesini yazar (`docs/oyun.md`, `docs/varliklar.json`, `tests/deneme.json`). Görselleri ve sesleri önce Synesis'le gelen Kenney CC0 kütüphanesinden seçer (11 paket, uygulamanın içinde; internetten indirilmez); üretilmesi gerekenleri listeler.
+1. **Oyun belgesi:** Üretim şefi oyunun kurallarını, ekranlarını ve varlık listesini yazar (`docs/oyun.md`, `docs/varliklar.json`, `tests/deneme.json`). Görselleri ve sesleri önce Kurulhane'yle gelen Kenney CC0 kütüphanesinden seçer (11 paket, uygulamanın içinde; internetten indirilmez); üretilmesi gerekenleri listeler.
 2. **Yapım:** Üretim şefi oyunu başlangıç kodunun üstünde oynanabilir hâle getirir: kurallar, ekranlar, varlıklar, ses, kayıt ve iki dil.
 3. **Denetim:** Denetçi oyunu oyun belgesine göre denetler; eksikleri Üretim şefine geri yollar.
 
 `1.3.3` ile dördüncü bir faz gelir: **Mağaza paketi** (bkz. Mağaza). Hat'taki satır dört parçalı bir çizgiyle nerede olduğunu gösterir (örneğin "2/4 · Yapım"). Mağazaya yüklenen oyun "4/4 · Bitti; mağazada" olarak durur. `1.3.3`'ten önce başlamış bir oyun başladığı şablonla, mağaza fazı olmadan biter; satırı "3/4 · Bitti; mağaza sonra" yazar.
 
-**Kenney kütüphanesi.** Synesis, Kenney'nin 11 CC0 paketini (kart, zar, taş, harf karosu, bulmaca, arayüz, oyun ikonları, 1-bit karolar, arayüz ve kumarhane sesleri, kısa müzik parçaları; toplam 3.416 dosya, 22 MB) uygulamanın içinde taşır. Üretim şefi dosyaları oradan oyuna kopyalar ve her dosyayı lisansıyla `public/varliklar/LISANSLAR.json`'a yazar. kenney.nl otomatik indirmeyi reddettiği için paketler Kenney'nin kendi OpenGameArt yüklemelerinden alınır; kütüphanenin `katalog.json` dosyası her dosyanın paketini, sha256'sını ve lisansını yazar.
+**Kenney kütüphanesi.** Kurulhane, Kenney'nin 11 CC0 paketini (kart, zar, taş, harf karosu, bulmaca, arayüz, oyun ikonları, 1-bit karolar, arayüz ve kumarhane sesleri, kısa müzik parçaları; toplam 3.416 dosya, 22 MB) uygulamanın içinde taşır. Üretim şefi dosyaları oradan oyuna kopyalar ve her dosyayı lisansıyla `public/varliklar/LISANSLAR.json`'a yazar. kenney.nl otomatik indirmeyi reddettiği için paketler Kenney'nin kendi OpenGameArt yüklemelerinden alınır; kütüphanenin `katalog.json` dosyası her dosyanın paketini, sha256'sını ve lisansını yazar.
 
 **Görsel harcaması senin onayınla.** Üretilecek görsel varsa oyun belgesinden sonra çalışma durur ve harcama kartı açılır: "3 görsel, OceanAPI, bugün kalan 17". Kart Hat'ta "Seni bekleyenler"de ve oyunun İzleme ekranında görünür. **Görseller** listesinde her görselin istemi ve CC0 yedeği yazar.
 
-- **Onayla:** o görseller OceanAPI ile üretilir. Onay yalnız o liste için geçerlidir; Synesis günde en çok 20 görsel ister, başarısız istekler de sayılır.
+- **Onayla:** o görseller OceanAPI ile üretilir. Onay yalnız o liste için geçerlidir; Kurulhane günde en çok 20 görsel ister, başarısız istekler de sayılır.
 - **Reddet:** hiçbir görsel üretilmez, CC0 yedekleri kullanılır. Yedeği olmayan bir görsel varsa oyun durur; düğme bunu söyler ve bir kez daha "Evet, reddet" ister.
 
 **Motorun denetimleri.** Ajanın "oldu" demesi kanıt sayılmaz. Motor her denemeden sonra ve her faz sonunda şu denetimleri kendisi çalıştırır:
@@ -180,7 +180,7 @@ Faz sonundaki bir denetim kalırsa bulgular Üretim şefine geri gider ve düzel
 
 ## Mağaza
 
-`1.3.3` ile Synesis bitmiş oyunu Google Play'in iç test kanalına ve App Store Connect'e (TestFlight) yükleyebilir. Yükleme yalnız senin **Yükle** düğmenle olur. Herkese açık yayın, fiyat ve mağaza incelemesi Synesis'te değil, mağazaların kendi ekranlarında, senin kararınla yapılır.
+`1.3.3` ile Kurulhane bitmiş oyunu Google Play'in iç test kanalına ve App Store Connect'e (TestFlight) yükleyebilir. Yükleme yalnız senin **Yükle** düğmenle olur. Herkese açık yayın, fiyat ve mağaza incelemesi Kurulhane'de değil, mağazaların kendi ekranlarında, senin kararınla yapılır.
 
 **Mağaza paketi fazı.** Denetimden sonra oyun dördüncü faza geçer. Mağaza hazırlayıcı Türkçe ve İngilizce mağaza metinlerini (`magaza/tr.json`, `magaza/en.json`) ve oyunun kendi varlıklarıyla çizen bir vitrin sahnesi yazar (`src/sahneler/Vitrin.ts`). Fazın kapısında motor iki denetim yapar:
 
@@ -201,15 +201,15 @@ Yükleme geçince çalışma biter ve birleşir. Geçmezse kart "Yükleme olmad�
 
 **Anahtarlar.** Mağaza anahtarları `~/.synesis/anahtarlar` klasöründe durur (klasör 0700, dosyalar 0600). Ajanlar bu klasörü okuyamaz.
 
-- `play-hizmet.json`: Play Console'da yalnız Synesis oyunlarına yetkili hizmet hesabı.
-- `AuthKey_<kimlik>.p8`: App Store Connect'te "Synesis" adlı, App Manager yetkili API anahtarı.
-- `<oyun>.jks`: her oyunun yükleme anahtarı. Synesis onu oyunun ilk mağaza paketinde kendisi açar. Parolası Anahtar Zinciri'nde `synesis-oyun-<oyun>` adıyla durur. Anahtar hiçbir zaman değiştirilmez: Play yalnız ilk anahtarı tanır. Kaybolursa Drive'daki şifreli kopyadan geri konur.
+- `play-hizmet.json`: Play Console'da yalnız Kurulhane oyunlarına yetkili hizmet hesabı.
+- `AuthKey_<kimlik>.p8`: App Store Connect'te "Synesis" adlı, App Manager yetkili API anahtarı (anahtarın adı eski adla kaldı).
+- `<oyun>.jks`: her oyunun yükleme anahtarı. Kurulhane onu oyunun ilk mağaza paketinde kendisi açar. Parolası Anahtar Zinciri'nde `synesis-oyun-<oyun>` adıyla durur. Anahtar hiçbir zaman değiştirilmez: Play yalnız ilk anahtarı tanır. Kaybolursa Drive'daki şifreli kopyadan geri konur.
 
-**Ayarlar, Mağaza.** Ayarlar'daki **Mağaza** bölümünde altı alan var: paket öneki (varsayılan `io.github.fho41`), Apple ekibi (varsayılan `6B2HW2UHY6`), App Store Connect anahtar kimliği ve yayıncı kimliği, destek e-postası (oyunların destek sayfasında herkese görünür) ve sayfa deposu (`FHO41/oyunlar`'ın bu Mac'teki kopyası). Boş bırakılan alan varsayılanına döner. App Store bilgileri her basışta okunur; değiştirdiğinde Synesis'i yeniden başlatman gerekmez. Bölüm anahtar dosyalarının yalnız var olup olmadığını gösterir.
+**Ayarlar, Mağaza.** Ayarlar'daki **Mağaza** bölümünde altı alan var: paket öneki (varsayılan `io.github.fho41`), Apple ekibi (varsayılan `6B2HW2UHY6`), App Store Connect anahtar kimliği ve yayıncı kimliği, destek e-postası (oyunların destek sayfasında herkese görünür) ve sayfa deposu (`FHO41/oyunlar`'ın bu Mac'teki kopyası). Boş bırakılan alan varsayılanına döner. App Store bilgileri her basışta okunur; değiştirdiğinde Kurulhane'yi yeniden başlatman gerekmez. Bölüm anahtar dosyalarının yalnız var olup olmadığını gösterir.
 
 ## Güncelleme ve önceki sürüme dönme
 
-Synesis yeni bir sürüm çıktığında sol menüde **Yeni** gösterir. **Ayarlar** › **Sürüm ve güncelleme**'de notları okur ve **Güncelle**'ye basarsın. Synesis bir dakikadan kısa sürede kapanıp yeni sürümle açılır; önce veritabanının kopyasını alır. Yeni sürüm 90 saniye içinde açılmazsa kendiliğinden önceki sürüme döner.
+Kurulhane yeni bir sürüm çıktığında sol menüde **Yeni** gösterir. **Ayarlar** › **Sürüm ve güncelleme**'de notları okur ve **Güncelle**'ye basarsın. Kurulhane bir dakikadan kısa sürede kapanıp yeni sürümle açılır; önce veritabanının kopyasını alır. Yeni sürüm 90 saniye içinde açılmazsa kendiliğinden önceki sürüme döner.
 
 Yeni sürümde bir sorun görürsen aynı yerde "‹önceki sürüm› sürümüne dön" düğmesi var. Ayrıntı ve uygulama hiç açılmazsa ne yapılacağı: [geri-donus.md](geri-donus.md).
 
@@ -217,7 +217,7 @@ Yeni sürümde bir sorun görürsen aynı yerde "‹önceki sürüm› sürümü
 
 ## Yedekler, otomatik yedek, dışa aktarma
 
-**Yedekler** (Ayarlar › Yedekler): Synesis her güncellemeden ve her veritabanı değişikliğinden önce kaydının bir kopyasını alır. Bir kopyaya **Bu yedeğe dön** ile dönebilirsin. Bu yalnız Synesis'in kaydını değiştirir; depoların değişmez.
+**Yedekler** (Ayarlar › Yedekler): Kurulhane her güncellemeden ve her veritabanı değişikliğinden önce kaydının bir kopyasını alır. Bir kopyaya **Bu yedeğe dön** ile dönebilirsin. Bu yalnız Kurulhane'nin kaydını değiştirir; depoların değişmez.
 
 **Otomatik yedek** (aynı panel): Kapalı, Günde bir (varsayılan) ya da Her çalışmadan önce. Günlük kopyaların en yeni 7'si, çalışma öncesi kopyaların en yeni 10'u kalır. Bir kopya alınamazsa panelde kırmızı görünür, nedeniyle; çalışma yine başlar.
 
@@ -232,7 +232,7 @@ Yeni sürümde bir sorun görürsen aynı yerde "‹önceki sürüm› sürümü
 **Projeler**'de projenin satırındaki **Kaldır** bir onay penceresi açar. Pencere neyin silineceğini sayılarıyla yazar: çalışmalar ve klasörleri, çalışma ağaçları, ekip ayarı, beceri izinleri, ölçüm vakaları. Neyin kalacağını da yazar: depo klasörün ve içindeki `synesis/…` dalları, olay günlüğü (görev metinleri olayların içinde kalır) ve kaldırmadan önce alınan yedek. Kırmızı **Projeyi kaldır** düğmesi, projenin adını tam yazınca açılır.
 
 - Projenin bitmemiş bir çalışması varsa (sürüyor, duraklatılmış ya da senden onay bekliyor) kaldırma kapalıdır; pencere o çalışmaya bağlantı verir. Önce onu durdur ya da bitmesini bekle.
-- Synesis silmeden önce veritabanının bir kopyasını alır (Yedekler'de `kaldirmadan-once-…`). Kopya alınamazsa hiçbir şey silinmez ve pencere nedenini yazar.
+- Kurulhane silmeden önce veritabanının bir kopyasını alır (Yedekler'de `kaldirmadan-once-…`). Kopya alınamazsa hiçbir şey silinmez ve pencere nedenini yazar.
 - Harcama ve modellerin başarı sayıları bu projenin işleri olmadan yeniden hesaplanır. Kayıtlar'da projenin eski satırları "kaldırılmış proje: ‹ad›" olarak kalır.
 - Aynı depoyu sonra yeniden proje olarak ekleyebilirsin; yeni bir proje olarak başlar.
 
@@ -249,7 +249,7 @@ Her satır boyutunu yazar. Bir çalışma sürerken iki düğme de kapalıdır. 
 
 | Ne | Nerede |
 |---|---|
-| Synesis'in kaydı (projeler, çalışmalar, olaylar, ayarlar) | `~/.synesis/synesis.db` |
+| Kurulhane'nin kaydı (projeler, çalışmalar, olaylar, ayarlar) | `~/.synesis/synesis.db` |
 | Yedekler | `~/.synesis/yedek/` |
 | Çalışma klasörleri (günlükler, çıktılar) | `~/.synesis/runs/` |
 | Önceki iki sürüm | `~/.synesis/surumler/` |
@@ -258,11 +258,11 @@ Her satır boyutunu yazar. Bir çalışma sürerken iki düğme de kapalıdır. 
 | Çalışmaların dalları | Her depoda `synesis/run-‹kimlik›` dalları ve `refs/synesis/` işaretleri |
 | Projenin hafızası | Her deponun içinde `.synesis/`: mimari özeti (`architecture.md`), kalıcı kararlar (`decisions/`), kodlama kuralları |
 
-Synesis kendiliğinden veri silmez ve saklama süresi uygulamaz; kayıtlar birikir. Yer gerekince: Yer açmak.
+Kurulhane kendiliğinden veri silmez ve saklama süresi uygulamaz; kayıtlar birikir. Yer gerekince: Yer açmak.
 
-## Synesis'i kaldırma
+## Kurulhane'yi kaldırma
 
-Önce Dışa aktar ile verini bir zip'e al. Sonra [geri-donus.md](geri-donus.md)'nin 4. basamağını izle: uygulama, `~/.synesis`, Anahtar Zinciri kayıtları ve depolardaki Synesis dalları.
+Önce Dışa aktar ile verini bir zip'e al. Sonra [geri-donus.md](geri-donus.md)'nin 4. basamağını izle: uygulama, `~/.synesis`, Anahtar Zinciri kayıtları ve depolardaki Kurulhane dalları.
 
 ## Sorun olunca: hata raporu
 
@@ -272,4 +272,4 @@ Bilinen sınırlar: [bilinen-sinirlar.md](bilinen-sinirlar.md).
 
 ## Lisans
 
-Synesis özel önizlemedir. © 2026 FHO41. Tüm hakları saklıdır. Kaynak kodu açık değildir. Kullanım sözleşmesi hazırlanıyor.
+Kurulhane özel önizlemedir. © 2026 FHO41. Tüm hakları saklıdır. Kaynak kodu açık değildir. Kullanım sözleşmesi hazırlanıyor.
