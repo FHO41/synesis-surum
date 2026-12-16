@@ -25,19 +25,21 @@ Kurulhane, kendi bilgisayarında çalışan bir yazılım ekibi yöneticisidir. 
 
 ## İlk açılış
 
-Kurulhane iki parçadan oluşur: pencere (panel) ve arka planda çalışan motor. Pencere açılınca motoru kendisi başlatır. Pencereyi kapatmak pencereyi gizler; çalışmaların sürer. Menü çubuğunda Kurulhane'nin S simgesi durur: menüsünün ilk satırı kaç çalışmanın sürdüğünü ve kaçının senden karar beklediğini yazar (10 saniyede bir yenilenir). Pencereyi simgenin menüsündeki **Kurulhane'yi Aç** ya da Dock'taki simge geri getirir. **Kurulhane'den Çık** (ya da ⌘Q) yalnız pencereyi kapatır, motor çalışmayı sürdürür. Motoru da durdurmak için **Motoru Durdur ve Çık**.
+Kurulhane iki parçadan oluşur: pencere (panel) ve arka planda çalışan motor. Pencere açılınca motoru kendisi başlatır. Pencereyi kapatmak pencereyi gizler; çalışmaların sürer. Menü çubuğunda Kurulhane'nin K simgesi durur: menüsünün ilk satırı kaç çalışmanın sürdüğünü ve kaçının senden karar beklediğini yazar (10 saniyede bir yenilenir). Pencereyi simgenin menüsündeki **Kurulhane'yi Aç** ya da Dock'taki simge geri getirir. **Kurulhane'den Çık** (ya da ⌘Q) yalnız pencereyi kapatır, motor çalışmayı sürdürür. Motoru da durdurmak için **Motoru Durdur ve Çık**.
 
 Kurulhane'nin bütün verisi senin bilgisayarında, `~/.synesis` klasöründe durur (ayrıntı: Verinin yeri).
 
 ## Claude hesabını bağlama
 
-1. Terminal'de `claude setup-token` komutunu çalıştır. Tarayıcıda Claude hesabınla giriş yapıp izin verirsin.
-2. Terminal `sk-ant-oat01-` ile başlayan bir satır yazar. Bu satırı kopyala.
-3. Kurulhane'de **Bağlantılar**'a git. Anthropic kartında **Abonelik jetonu** alanına satırı yapıştır ve **Jetonu kaydet**'e bas.
+Kurulhane, bilgisayarına kurduğun `claude` aracını kendi klasöründe çalıştırır. Girişi Claude'un kendi giriş akışıyla bir kez yaparsın; Kurulhane girişini hiç görmez ve saklamaz.
 
-Jeton bir yıl geçerlidir ve macOS'un Anahtar Zinciri'nde saklanır. Ekranda, kayıtlarda ve dosyalarda hiçbir zaman açık görünmez. Kurulhane Claude'u bu jetonla kendi klasöründe çalıştırır; senin `~/.claude` ayarlarına dokunmaz.
+1. Kurulhane'de **Bağlantılar**'a git. Anthropic kartındaki Claude hesabı "Kurulhane'nin klasöründe oturum yok" der ve tek bir komut gösterir.
+2. Komutu Terminal'e yapıştırıp çalıştır. Tarayıcıda Claude hesabınla giriş yapıp izin verirsin.
+3. Terminal girişin bittiğini yazınca Bağlantılar sayfasını yenile. Kart "Bağlı" der.
 
-![Bağlantılar: Claude hesabı ve abonelik jetonu alanı](goruntu/baglantilar.webp)
+Bu giriş Kurulhane'nin `~/.synesis/claude` klasörüne aittir: senin `~/.claude` ayarlarına ve kendi Claude Code girişine dokunmaz. Komuttaki klasör yolunu değiştirmeden kullan, çünkü Claude girişi bu yolun adıyla saklar.
+
+![Bağlantılar: Claude hesabı ve giriş komutu](goruntu/baglantilar.webp)
 
 ## İlk proje
 
